@@ -186,15 +186,26 @@ After calling tools, respond with ONLY valid JSON matching:
   let completionTokens = 0;
   let finalText = "{}";
 
-  // Allow up to 2 tool-calling turns, then force final JSON synthesis
+  // Allow up to 2 tool-calling turns, then synthesize final JSON.
+  // IMPORTANT (AWS Bedrock): `tools` MUST remain present whenever `messages`
+  // contains prior tool_calls / role:"tool" entries.
   for (let turn = 0; turn < 3; turn++) {
-    const allowTools = turn < 2;
+    const isFinalSynthesisTurn = turn === 2;
+    if (isFinalSynthesisTurn) {
+      messages.push({
+        role: "user",
+        content:
+          "You have gathered sufficient diagnostic evidence. Do NOT invoke any further tools. Respond now with ONLY the valid JSON object containing `evidence` and `hypotheses`.",
+      });
+    }
+
     const response = await client.chat.completions.create({
       model,
       max_tokens: 3200,
       temperature: 0.15,
       messages,
-      ...(allowTools ? { tools, tool_choice: "auto" as const } : {}),
+      tools,
+      tool_choice: "auto",
     });
 
     promptTokens += response.usage?.prompt_tokens ?? 0;
@@ -203,7 +214,7 @@ After calling tools, respond with ONLY valid JSON matching:
     const msg = response.choices[0]?.message;
     if (!msg) break;
 
-    if (msg.tool_calls && msg.tool_calls.length > 0 && allowTools) {
+    if (msg.tool_calls && msg.tool_calls.length > 0 && !isFinalSynthesisTurn) {
       messages.push(msg);
 
       for (const tc of msg.tool_calls) {
@@ -236,32 +247,42 @@ After calling tools, respond with ONLY valid JSON matching:
     break;
   }
 
-  let parsed: InvestigationLlmOutput;
+  let parsed: Partial<InvestigationLlmOutput> = {};
   try {
-    parsed = extractJsonFromText<InvestigationLlmOutput>(finalText);
+    parsed = extractJsonFromText<Partial<InvestigationLlmOutput>>(finalText);
   } catch {
-    parsed = {
-      evidence: toolCalls.map((tc, idx) => ({
-        id: `ev-r${params.round}-${idx + 1}`,
-        tool: tc.tool,
-        finding: tc.resultPreview,
-        severity: "warning",
-      })),
-      hypotheses: [
-        {
-          id: `hyp-r${params.round}-1`,
-          title: `Service degradation centered on ${params.state.targetService}`,
-          targetService: params.state.targetService,
-          confidence: params.round === 1 ? 68 : 92,
-          reasoning: "Synthesized from collected diagnostic tool outputs.",
-          supportingEvidenceIds: [`ev-r${params.round}-1`],
-          isPrimary: true,
-        },
-      ],
-    };
+    parsed = {};
   }
 
-  const evidence: EvidenceItem[] = (parsed.evidence || []).map((ev, idx) => ({
+  const rawEvidence: InvestigationLlmOutput["evidence"] =
+    Array.isArray(parsed.evidence) && parsed.evidence.length > 0
+      ? parsed.evidence
+      : toolCalls.map((tc, idx) => ({
+          id: `ev-r${params.round}-${idx + 1}`,
+          tool: tc.tool,
+          service: undefined,
+          finding: tc.resultPreview,
+          severity: "warning" as const,
+        }));
+
+  const rawHypotheses =
+    Array.isArray(parsed.hypotheses) && parsed.hypotheses.length > 0
+      ? parsed.hypotheses
+      : [
+          {
+            id: `hyp-r${params.round}-1`,
+            title: `Service degradation centered on ${params.state.targetService}`,
+            targetService: params.state.targetService,
+            confidence: params.round === 1 ? 68 : 92,
+            reasoning:
+              toolCalls.map((t) => `${t.tool}: ${t.resultPreview}`).join(" | ") ||
+              "Synthesized from collected diagnostic tool outputs.",
+            supportingEvidenceIds: rawEvidence.slice(0, 2).map((e) => e.id),
+            isPrimary: true,
+          },
+        ];
+
+  const evidence: EvidenceItem[] = rawEvidence.map((ev, idx) => ({
     id: ev.id || `ev-r${params.round}-${idx + 1}`,
     sourceAgent: "InvestigationAgent",
     tool: ev.tool || "diagnostic_tool",
@@ -271,7 +292,7 @@ After calling tools, respond with ONLY valid JSON matching:
     round: params.round,
   }));
 
-  const hypotheses: RootCauseHypothesis[] = (parsed.hypotheses || []).map((h, idx) => ({
+  const hypotheses: RootCauseHypothesis[] = rawHypotheses.map((h, idx) => ({
     id: h.id || `hyp-r${params.round}-${idx + 1}`,
     title: h.title,
     targetService: h.targetService || params.state.targetService,
