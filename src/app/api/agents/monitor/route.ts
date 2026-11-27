@@ -3,6 +3,8 @@ import { runJsonCompletion } from "@/lib/litellm";
 import { executeAgentTool } from "@/lib/simulation/engine";
 import type { MonitoringReport, SimulationState, ToolCallTrace } from "@/lib/types";
 
+export const maxDuration = 60;
+
 export async function POST(req: Request) {
   try {
     const { state } = (await req.json()) as { state: SimulationState };

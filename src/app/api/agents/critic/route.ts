@@ -8,6 +8,8 @@ import type {
   SimulationState,
 } from "@/lib/types";
 
+export const maxDuration = 60;
+
 const DEEP_TOOLS = new Set([
   "inspect_db_locks",
   "inspect_cache_stats",

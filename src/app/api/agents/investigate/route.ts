@@ -20,6 +20,8 @@ import type {
   VerificationVerdict,
 } from "@/lib/types";
 
+export const maxDuration = 60;
+
 const TIER1_TOOLS: OpenAI.Chat.Completions.ChatCompletionTool[] = [
   {
     type: "function",

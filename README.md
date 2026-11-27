@@ -5,6 +5,22 @@
 
 Built for the **SSI Agent-A-Thon 2026** by [Mahad Hassan](https://github.com/MahadHassan5).
 
+**Live App (No Login Required):** [https://blackbox-kappa-beryl.vercel.app](https://blackbox-kappa-beryl.vercel.app)
+
+---
+
+## 60-Second Evaluator Walkthrough
+
+1. Open **[blackbox-kappa-beryl.vercel.app](https://blackbox-kappa-beryl.vercel.app)** (defaults to **Human-in-Loop** mode; switch to **Autopilot** for 1-click hands-free execution).
+2. Click **The Checkout Meltdown** on the left sidebar and watch the **Live Multi-Agent Orchestration Graph** light up:
+   - `Monitoring Agent` classifies `SEV-1` and starts the live **Est. Revenue Impact** ticker (`+$420/sec`).
+   - `Incident Orchestrator` runs `Investigation Agent` (tool-calling) and `Dependency Agent` **in parallel**.
+   - `Critic Agent` catches missing deep DB evidence on Round 1, lights up the orange **`Insufficient evidence`** loop-back arrow, and sends Investigation back to run `inspect_db_locks`.
+3. At the **Approval Gate**, try clicking **Test Action** on the naive fix (*Rolling Restart Payment Worker Pods*):
+   - The **Simulation Engine** runs it, telemetry relapses, and the **Verification Agent** catches **`NOT_RESOLVED`** (lighting up the red loop-back arrow to `Incident Orchestrator`).
+4. Now click **Approve & Execute** on the **Recommended Fix** (*Terminate Rogue Analytics Lock & Reset DB Pool*):
+   - Metrics drop into SLA (`< 2%` error, `< 400ms` p95), the revenue loss counter freezes, and the dual-tab **Executive Brief** + **Technical Postmortem** is generated.
+
 ---
 
 ## Why BLACKBOX Stands Out
@@ -36,6 +52,44 @@ flowchart TD
   Engine --> Verifier[Verification Agent]
   Verifier -->|"Not resolved"| Orchestrator
   Verifier -->|"Resolved"| Postmortem[Postmortem]
+```
+
+### Agent Handoff & Tool-Calling Sequence
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Sim as SimulationEngine
+  participant Mon as MonitoringAgent (Haiku)
+  participant Orch as IncidentOrchestrator
+  participant Inv as InvestigationAgent (Sonnet)
+  participant Dep as DependencyAgent (Haiku)
+  participant Crit as CriticAgent (Sonnet)
+  participant Plan as RecoveryPlanner (Sonnet)
+  participant Ver as VerificationAgent (Haiku)
+  participant PM as PostmortemGenerator (Haiku)
+
+  Sim->>Mon: Synthetic outage metrics & logs
+  Mon->>Orch: SEV-1 triage & revenue loss/sec
+  par Parallel Investigation
+    Orch->>Inv: Inspect metrics, logs & deployments (tool calls)
+    Orch->>Dep: Trace 6-node service dependency blast radius
+  end
+  Inv->>Crit: Evidence Store + Root Cause Hypotheses
+  Dep->>Crit: Blast radius & cascade path
+  alt Insufficient evidence (Round 1)
+    Crit-->>Inv: Reject decoy traps; demand deep subsystem tools
+    Inv->>Crit: Deep evidence (DB locks / Redis stats / External deps)
+  end
+  Crit->>Plan: HYPOTHESIS_VERIFIED
+  Plan->>Sim: Ranked fixes -> Human Approval or Autopilot Execute
+  Sim->>Ver: 3 post-action telemetry ticks (+15s, +30s, +45s)
+  alt NOT_RESOLVED (e.g. Naive Fix)
+    Ver-->>Orch: Loop back with failure delta & hint
+  else RESOLVED (SLA Pass)
+    Ver->>PM: Verified recovery metrics
+    PM-->>Sim: Executive Brief + Technical SRE Postmortem
+  end
 ```
 
 ---
