@@ -9,6 +9,7 @@ import { ImpactHeader } from "@/components/ImpactHeader";
 import { OrchestrationGraph } from "@/components/OrchestrationGraph";
 import { PostmortemView } from "@/components/PostmortemView";
 import { ScenarioSidebar } from "@/components/ScenarioSidebar";
+import { ServiceTopologyPanel } from "@/components/ServiceTopologyPanel";
 import { TelemetryCharts } from "@/components/TelemetryCharts";
 import {
   createCustomChaosState,
@@ -690,10 +691,11 @@ export default function HomePage() {
   const isBusy = status === "running";
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-[#09090b]">
       <ImpactHeader
         status={status}
         severity={monitoringReport?.severity}
+        scenarioTitle={simState.scenario.title}
         revenueLossPerSec={
           monitoringReport?.estimatedRevenueLossPerSec ??
           simState.scenario.revenueLossPerSec
@@ -710,9 +712,9 @@ export default function HomePage() {
         totalTokens={totalTokens}
       />
 
-      <main className="mx-auto w-full max-w-[1640px] flex-1 px-4 py-4">
+      <main className="mx-auto w-full max-w-[1600px] flex-1 px-5 py-4">
         {errorMsg && (
-          <div className="mb-4 flex items-center gap-2 rounded-xl border border-rose-500/50 bg-rose-950/40 px-4 py-3 text-xs text-rose-200">
+          <div className="mb-4 flex items-center gap-2 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs text-rose-200">
             <AlertCircle className="h-4 w-4 shrink-0 text-rose-400" />
             <span>
               <strong>Pipeline Error:</strong> {errorMsg}
@@ -739,9 +741,9 @@ export default function HomePage() {
           </div>
         )}
 
-        {/* 3-Column Mission Control Grid */}
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-          {/* Left: Scenarios + Custom Chaos + Service Topology */}
+        {/* Balanced 3-Column Studio Grid — zero wasted bottom void */}
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-stretch">
+          {/* Left: 1-Click Synthetic Scenarios + Custom Chaos */}
           <div className="lg:col-span-3">
             <ScenarioSidebar
               simState={simState}
@@ -751,7 +753,7 @@ export default function HomePage() {
             />
           </div>
 
-          {/* Center: Live Animated Multi-Agent Orchestration Graph */}
+          {/* Center: Live Multi-Agent Orchestration Graph Canvas */}
           <div className="lg:col-span-4">
             <OrchestrationGraph
               nodeStates={nodeStates}
@@ -764,7 +766,7 @@ export default function HomePage() {
             />
           </div>
 
-          {/* Right: Live Telemetry Charts + Agent Feed */}
+          {/* Right: Live Telemetry + Agent Reasoning Stream + 6-Service Topology */}
           <div className="flex flex-col gap-4 lg:col-span-5">
             <TelemetryCharts
               history={simState.telemetryHistory}
@@ -776,14 +778,17 @@ export default function HomePage() {
               hypotheses={hypotheses}
               criticVerdicts={criticVerdicts}
               verificationHistory={verificationHistory}
+              onRunFlagship={() => handleLaunchScenario("checkout-meltdown")}
+              isBusy={isBusy}
             />
+            <ServiceTopologyPanel simState={simState} />
           </div>
         </div>
       </main>
 
-      <footer className="border-t border-slate-800/70 py-3 text-center text-[11px] text-slate-500">
-        BLACKBOX · Autonomous Incident Intelligence · Built for SSI Agent-A-Thon
-        2026 · 100% Synthetic ShopNova Telemetry · Powered by Claude via LiteLLM
+      <footer className="border-t border-white/[0.06] py-3 text-center text-[11px] text-zinc-600">
+        BLACKBOX · Autonomous Incident Intelligence · SSI Agent-A-Thon 2026 ·
+        100% Synthetic ShopNova Telemetry
       </footer>
 
       <HowItWorksModal open={showGuide} onClose={() => setShowGuide(false)} />

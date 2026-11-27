@@ -1,15 +1,22 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-background: #070b14;
-  --color-foreground: #f1f5f9;
+  --color-background: #09090b;
+  --color-foreground: #fafafa;
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
 }
 
 body {
-  background: radial-gradient(circle at top center, #0e182e 0%, #070b14 55%);
-  color: #f1f5f9;
+  background-color: #09090b;
+  color: #fafafa;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Subtle architectural dot grid for node-graph studio surfaces */
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 18px 18px;
 }
 
 @keyframes dashFlow {
@@ -19,35 +26,35 @@ body {
 }
 
 .animate-dash-flow {
-  stroke-dasharray: 7 5;
-  animation: dashFlow 0.9s linear infinite;
+  stroke-dasharray: 6 5;
+  animation: dashFlow 0.85s linear infinite;
 }
 
 @keyframes pulseRing {
   0%, 100% {
-    opacity: 0.95;
+    opacity: 0.9;
   }
   50% {
-    opacity: 0.4;
+    opacity: 0.3;
   }
 }
 
 .animate-node-pulse {
-  animation: pulseRing 1.4s ease-in-out infinite;
+  animation: pulseRing 1.5s ease-in-out infinite;
 }
 
-/* Custom sleek dark scrollbar */
+/* Refined minimal scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
 }
 ::-webkit-scrollbar-track {
-  background: #0b1120;
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: rgba(255, 255, 255, 0.12);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: rgba(255, 255, 255, 0.24);
 }
