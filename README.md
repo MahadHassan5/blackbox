@@ -60,35 +60,36 @@ flowchart TD
 sequenceDiagram
   autonumber
   participant Sim as SimulationEngine
-  participant Mon as MonitoringAgent (Haiku)
+  participant Mon as MonitoringAgent
   participant Orch as IncidentOrchestrator
-  participant Inv as InvestigationAgent (Sonnet)
-  participant Dep as DependencyAgent (Haiku)
-  participant Crit as CriticAgent (Sonnet)
-  participant Plan as RecoveryPlanner (Sonnet)
-  participant Ver as VerificationAgent (Haiku)
-  participant PM as PostmortemGenerator (Haiku)
+  participant Inv as InvestigationAgent
+  participant Dep as DependencyAgent
+  participant Crit as CriticAgent
+  participant Plan as RecoveryPlanner
+  participant Ver as VerificationAgent
+  participant PM as PostmortemGenerator
 
-  Sim->>Mon: Synthetic outage metrics & logs
-  Mon->>Orch: SEV-1 triage & revenue loss/sec
-  par Parallel Investigation
-    Orch->>Inv: Inspect metrics, logs & deployments (tool calls)
+  Sim->>Mon: Synthetic outage metrics and logs
+  Mon->>Orch: SEV-1 triage and revenue loss per sec
+  par Investigation Branch
+    Orch->>Inv: Inspect metrics, logs and deployments via tools
+  and Dependency Branch
     Orch->>Dep: Trace 6-node service dependency blast radius
   end
-  Inv->>Crit: Evidence Store + Root Cause Hypotheses
-  Dep->>Crit: Blast radius & cascade path
-  alt Insufficient evidence (Round 1)
-    Crit-->>Inv: Reject decoy traps; demand deep subsystem tools
-    Inv->>Crit: Deep evidence (DB locks / Redis stats / External deps)
+  Inv->>Crit: Evidence Store and Root Cause Hypotheses
+  Dep->>Crit: Blast radius and cascade path
+  alt Insufficient evidence on Round 1
+    Crit-->>Inv: Reject decoy traps and demand deep subsystem tools
+    Inv->>Crit: Deep proof from DB locks, Redis stats or External deps
   end
   Crit->>Plan: HYPOTHESIS_VERIFIED
-  Plan->>Sim: Ranked fixes -> Human Approval or Autopilot Execute
+  Plan->>Sim: Ranked fixes sent to Approval Gate or Autopilot
   Sim->>Ver: 3 post-action telemetry ticks (+15s, +30s, +45s)
-  alt NOT_RESOLVED (e.g. Naive Fix)
-    Ver-->>Orch: Loop back with failure delta & hint
-  else RESOLVED (SLA Pass)
+  alt NOT_RESOLVED after Naive Fix
+    Ver-->>Orch: Loop back with metric delta and investigation hint
+  else RESOLVED inside SLA
     Ver->>PM: Verified recovery metrics
-    PM-->>Sim: Executive Brief + Technical SRE Postmortem
+    PM-->>Sim: Executive Brief and Technical SRE Postmortem
   end
 ```
 
