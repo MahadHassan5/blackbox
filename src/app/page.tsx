@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AlertCircle } from "lucide-react";
+import { AlertCircle, CheckCircle2, Play, Sparkles } from "lucide-react";
 import { AgentFeed } from "@/components/AgentFeed";
 import { ApprovalPanel } from "@/components/ApprovalPanel";
 import { HowItWorksModal } from "@/components/HowItWorksModal";
@@ -690,8 +690,58 @@ export default function HomePage() {
 
   const isBusy = status === "running";
 
+  // Plain-English live step narration for first-time / executive evaluators
+  const activeStepIndex =
+    status === "idle"
+      ? 0
+      : status === "resolved"
+        ? 6
+        : nodeStates.postmortem === "active"
+          ? 6
+          : nodeStates.verifier === "active" || nodeStates.engine === "active"
+            ? 5
+            : status === "awaiting_approval" || nodeStates.planner === "active"
+              ? 4
+              : nodeStates.critic === "active" || nodeStates.critic === "warning"
+                ? 3
+                : nodeStates.investigator === "active" || nodeStates.dependency === "active"
+                  ? 2
+                  : 1;
+
+  const liveNarrative =
+    status === "idle"
+      ? "Click \"Start Guided Demo\" or pick any scenario on the left. You will watch 7 AI specialists diagnose a fake online-store crash, reject false alarms, and prove recovery."
+      : status === "resolved"
+        ? "Outage verified fixed! All store health metrics returned inside safe limits and revenue loss stopped. Review the plain-English Executive Brief below."
+        : status === "awaiting_approval"
+          ? "The AI team found and verified the root cause. Choose the Recommended Fix below—or test a Wrong Fix first to watch BLACKBOX catch the failure and loop back!"
+          : verifyLoopActive
+            ? "That fix did NOT heal the store! Verification Agent detected ongoing errors and sent the team back to fix the real cause."
+            : criticLoopActive
+              ? "Critic Agent rejected the first shallow guess (false alarm!) and sent the Investigation Agent back for deeper database/cache proof."
+              : activeStepIndex === 1
+                ? "Monitoring Agent is measuring how many customers and how much revenue are impacted right now..."
+                : activeStepIndex === 2
+                  ? "Investigation Agent and Dependency Agent are working in parallel—reading live logs, metrics, and service maps..."
+                  : activeStepIndex === 3
+                    ? "Critic Agent is cross-examining the evidence to make sure the team isn't fooled by a decoy clue..."
+                    : activeStepIndex === 4
+                      ? "Recovery Planner is ranking safe repair options with rollback plans..."
+                      : activeStepIndex === 5
+                        ? "Running the chosen repair on the live simulated store and checking whether metrics truly recover..."
+                        : "Writing both a plain-English Executive Brief and a full Technical SRE Report...";
+
+  const PIPELINE_STEPS = [
+    { num: 1, label: "Detect Outage" },
+    { num: 2, label: "Investigate" },
+    { num: 3, label: "Challenge Guesses" },
+    { num: 4, label: "Choose Fix" },
+    { num: 5, label: "Verify Recovery" },
+    { num: 6, label: "Final Report" },
+  ];
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#09090b]">
+    <div className="min-h-screen flex flex-col bg-[#0f131c]">
       <ImpactHeader
         status={status}
         severity={monitoringReport?.severity}
@@ -713,8 +763,82 @@ export default function HomePage() {
       />
 
       <main className="mx-auto w-full max-w-[1600px] flex-1 px-5 py-4">
+        {/* Crystal-Clear Problem & Live Progress Banner for First-Time Evaluators */}
+        <section className="mb-4 rounded-xl border border-slate-700/80 bg-gradient-to-r from-[#172033] via-[#161c2a] to-[#172033] p-4 shadow-md">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="max-w-3xl">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sky-300">
+                <Sparkles className="h-3.5 w-3.5" />
+                {status === "idle"
+                  ? "Problem Solved: Stopping Costly Outage Guesswork"
+                  : `Live Status · Step ${activeStepIndex} of 6`}
+              </div>
+              <p className="mt-1 text-sm font-medium leading-relaxed text-white">
+                {status === "idle" ? (
+                  <>
+                    When an online business crashes, teams lose thousands of
+                    dollars chasing false alarms.{" "}
+                    <strong className="text-sky-300">BLACKBOX</strong> uses a
+                    self-checking AI team that investigates, challenges weak
+                    guesses, tests repairs, and proves real recovery.
+                  </>
+                ) : (
+                  liveNarrative
+                )}
+              </p>
+            </div>
+
+            {status === "idle" && (
+              <button
+                type="button"
+                onClick={() => handleLaunchScenario("checkout-meltdown")}
+                className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-sky-400 px-4 py-2.5 text-xs font-extrabold text-slate-950 shadow-lg shadow-sky-500/20 hover:bg-sky-300 transition"
+              >
+                <Play className="h-3.5 w-3.5 fill-current" />
+                Start Guided Demo (Checkout Crash)
+              </button>
+            )}
+          </div>
+
+          {/* 6-Step Visual Progress Tracker */}
+          <div className="mt-3.5 grid grid-cols-2 gap-2 border-t border-slate-700/70 pt-3 sm:grid-cols-3 lg:grid-cols-6">
+            {PIPELINE_STEPS.map((step) => {
+              const isDone = activeStepIndex > step.num || status === "resolved";
+              const isCurrent =
+                activeStepIndex === step.num && status !== "resolved";
+              return (
+                <div
+                  key={step.num}
+                  className={`flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition ${
+                    isDone
+                      ? "border-emerald-400/40 bg-emerald-500/15 text-emerald-200"
+                      : isCurrent
+                        ? "border-sky-400 bg-sky-500/20 text-white"
+                        : "border-slate-700/70 bg-[#111622] text-slate-300"
+                  }`}
+                >
+                  {isDone ? (
+                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                  ) : (
+                    <span
+                      className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full font-mono text-[10px] font-bold ${
+                        isCurrent
+                          ? "bg-sky-400 text-slate-950"
+                          : "bg-slate-700 text-slate-200"
+                      }`}
+                    >
+                      {step.num}
+                    </span>
+                  )}
+                  <span className="truncate">{step.label}</span>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
         {errorMsg && (
-          <div className="mb-4 flex items-center gap-2 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs text-rose-200">
+          <div className="mb-4 flex items-center gap-2 rounded-xl border border-rose-400/60 bg-rose-950/50 px-4 py-3 text-xs font-medium text-rose-100">
             <AlertCircle className="h-4 w-4 shrink-0 text-rose-400" />
             <span>
               <strong>Pipeline Error:</strong> {errorMsg}
@@ -741,9 +865,9 @@ export default function HomePage() {
           </div>
         )}
 
-        {/* Balanced 3-Column Studio Grid — zero wasted bottom void */}
+        {/* Balanced 3-Column Studio Grid */}
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-stretch">
-          {/* Left: 1-Click Synthetic Scenarios + Custom Chaos */}
+          {/* Left: Step 1 Scenarios + Custom Outage Builder */}
           <div className="lg:col-span-3">
             <ScenarioSidebar
               simState={simState}
@@ -753,7 +877,7 @@ export default function HomePage() {
             />
           </div>
 
-          {/* Center: Live Multi-Agent Orchestration Graph Canvas */}
+          {/* Center: Step 2 Live AI Team Flowchart */}
           <div className="lg:col-span-4">
             <OrchestrationGraph
               nodeStates={nodeStates}
@@ -766,7 +890,7 @@ export default function HomePage() {
             />
           </div>
 
-          {/* Right: Live Telemetry + Agent Reasoning Stream + 6-Service Topology */}
+          {/* Right: Live Store Health + Step 3 AI Findings + 6 Simulated Systems */}
           <div className="flex flex-col gap-4 lg:col-span-5">
             <TelemetryCharts
               history={simState.telemetryHistory}
@@ -786,9 +910,9 @@ export default function HomePage() {
         </div>
       </main>
 
-      <footer className="border-t border-white/[0.06] py-3 text-center text-[11px] text-zinc-600">
-        BLACKBOX · Autonomous Incident Intelligence · SSI Agent-A-Thon 2026 ·
-        100% Synthetic ShopNova Telemetry
+      <footer className="border-t border-slate-800 py-3.5 text-center text-xs text-slate-400">
+        BLACKBOX · Autonomous AI Incident Response · Built for SSI Agent-A-Thon
+        2026 · 100% Synthetic ShopNova Simulator
       </footer>
 
       <HowItWorksModal open={showGuide} onClose={() => setShowGuide(false)} />

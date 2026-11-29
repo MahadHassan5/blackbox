@@ -26,23 +26,24 @@ export function ApprovalPanel({
   const executedSet = new Set(executedActionIds);
 
   return (
-    <div className="rounded-xl border border-amber-500/40 bg-[#141210] p-4 shadow-lg">
-      <div className="mb-3 flex flex-wrap items-start justify-between gap-2 border-b border-white/[0.06] pb-3">
+    <div className="rounded-xl border-2 border-amber-400/70 bg-[#1f1a12] p-5 shadow-xl">
+      <div className="mb-4 flex flex-wrap items-start justify-between gap-3 border-b border-amber-400/25 pb-3.5">
         <div>
           <div className="flex items-center gap-2">
-            <ShieldAlert className="h-4 w-4 text-amber-400" />
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-amber-200">
-              Human Approval Gate · Select Remediation
+            <ShieldAlert className="h-5 w-5 text-amber-300" />
+            <h2 className="text-sm font-extrabold uppercase tracking-wide text-amber-200">
+              Your Turn · Choose Which Fix to Run
             </h2>
           </div>
-          <p className="mt-1 text-xs text-zinc-300">{plan.summary}</p>
+          <p className="mt-1 text-sm text-slate-100">{plan.summary}</p>
         </div>
-        <span className="rounded-md border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-[10px] font-medium text-amber-200">
-          Tip: Test a Naive Fix to watch Verification catch &amp; loop back
+        <span className="rounded-lg border border-sky-400/50 bg-sky-500/20 px-3 py-1.5 text-xs font-semibold text-sky-100">
+          Pro Tip: Click &ldquo;Test Wrong Fix&rdquo; first to watch BLACKBOX
+          catch the failure &amp; loop back!
         </span>
       </div>
 
-      <div className="space-y-2.5">
+      <div className="space-y-3">
         {plan.options.map((opt) => {
           const alreadyFailed = executedSet.has(opt.actionId);
           const isRec = opt.isRecommended;
@@ -51,78 +52,77 @@ export function ApprovalPanel({
           return (
             <div
               key={opt.actionId}
-              className={`rounded-lg border p-3.5 transition ${
+              className={`rounded-xl border p-4 transition ${
                 alreadyFailed
-                  ? "border-rose-500/35 bg-rose-500/[0.05] opacity-75"
+                  ? "border-rose-400/50 bg-rose-950/30 opacity-85"
                   : isRec
-                    ? "border-emerald-500/45 bg-emerald-500/[0.06]"
-                    : "border-white/[0.08] bg-zinc-950/70"
+                    ? "border-emerald-400/70 bg-emerald-950/30"
+                    : "border-slate-600/80 bg-[#161c2a]"
               }`}
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="flex-1 min-w-[260px]">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-[10px] font-semibold text-zinc-500">
-                      #{opt.rank}
+                    <span className="rounded bg-slate-800 px-2 py-0.5 font-mono text-xs font-bold text-slate-200">
+                      Option #{opt.rank}
                     </span>
-                    <span className="text-xs font-semibold text-zinc-100">
+                    <span className="text-sm font-bold text-white">
                       {opt.title}
                     </span>
                     {isRec && !alreadyFailed && (
-                      <span className="inline-flex items-center gap-1 rounded-md border border-emerald-500/35 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
-                        <CheckCircle2 className="h-3 w-3" />
-                        Recommended
+                      <span className="inline-flex items-center gap-1 rounded-md border border-emerald-400/50 bg-emerald-500/20 px-2 py-0.5 text-xs font-bold text-emerald-200">
+                        <CheckCircle2 className="h-3.5 w-3.5" />
+                        AI Recommended Fix
                       </span>
                     )}
                     {isNaive && !alreadyFailed && (
-                      <span className="inline-flex items-center gap-1 rounded-md border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-medium text-amber-300">
-                        <FlaskConical className="h-3 w-3" />
-                        Test Wrong Fix (Triggers Loop-Back)
+                      <span className="inline-flex items-center gap-1 rounded-md border border-amber-400/50 bg-amber-500/20 px-2 py-0.5 text-xs font-bold text-amber-200">
+                        <FlaskConical className="h-3.5 w-3.5" />
+                        Test Wrong Fix (Proves Loop-Back)
                       </span>
                     )}
                     {alreadyFailed && (
-                      <span className="inline-flex items-center gap-1 rounded-md border border-rose-500/35 bg-rose-500/15 px-2 py-0.5 text-[10px] font-semibold text-rose-300">
-                        <AlertOctagon className="h-3 w-3" />
-                        Failed Verification
+                      <span className="inline-flex items-center gap-1 rounded-md border border-rose-400/50 bg-rose-500/20 px-2 py-0.5 text-xs font-bold text-rose-200">
+                        <AlertOctagon className="h-3.5 w-3.5" />
+                        Tried &amp; Failed Verification
                       </span>
                     )}
                   </div>
 
-                  <p className="mt-1.5 text-[11px] leading-relaxed text-zinc-300">
+                  <p className="mt-2 text-xs leading-relaxed text-slate-200">
                     {opt.rationale}
                   </p>
 
-                  <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[10px] text-zinc-500">
+                  <div className="mt-2.5 flex flex-wrap gap-x-5 gap-y-1 text-xs text-slate-300">
                     <span>
-                      Target: <strong className="text-zinc-300">{opt.targetService}</strong>
+                      Target: <strong className="text-white">{opt.targetService}</strong>
                     </span>
                     <span>
-                      Risk:{" "}
+                      Risk Level:{" "}
                       <strong
                         className={
                           opt.riskLevel === "low"
-                            ? "text-emerald-400"
+                            ? "text-emerald-300"
                             : opt.riskLevel === "medium"
                               ? "text-amber-300"
-                              : "text-rose-400"
+                              : "text-rose-300"
                         }
                       >
                         {opt.riskLevel.toUpperCase()}
                       </strong>
                     </span>
                     <span>
-                      Blast Radius:{" "}
-                      <strong className="text-zinc-300">{opt.blastRadius}</strong>
+                      Impact Scope: <strong className="text-white">{opt.blastRadius}</strong>
                     </span>
                   </div>
 
-                  <div className="mt-2 flex items-center gap-1.5 overflow-x-auto rounded-md border border-white/[0.06] bg-black/60 px-2.5 py-1.5 font-mono text-[10px] text-zinc-200">
-                    <Terminal className="h-3 w-3 shrink-0 text-zinc-500" />
+                  <div className="mt-2.5 flex items-center gap-2 overflow-x-auto rounded-lg border border-slate-700 bg-[#0f131c] px-3 py-2 font-mono text-xs text-sky-300">
+                    <Terminal className="h-3.5 w-3.5 shrink-0 text-slate-400" />
                     <code className="whitespace-nowrap">{opt.commandPreview}</code>
                   </div>
 
-                  <div className="mt-1.5 text-[10px] text-zinc-500">
-                    <span className="font-medium text-zinc-400">Rollback:</span>{" "}
+                  <div className="mt-2 text-xs text-slate-300">
+                    <strong className="text-white">Safety Rollback:</strong>{" "}
                     {opt.rollbackPlan}
                   </div>
                 </div>
@@ -131,14 +131,14 @@ export function ApprovalPanel({
                   type="button"
                   disabled={isExecuting}
                   onClick={() => onExecute(opt.actionId)}
-                  className={`shrink-0 flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition disabled:opacity-50 ${
+                  className={`shrink-0 flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-bold transition disabled:opacity-50 ${
                     isRec
-                      ? "bg-emerald-500 text-zinc-950 hover:bg-emerald-400"
-                      : "border border-white/15 bg-zinc-900 text-zinc-200 hover:border-amber-400/60 hover:text-amber-200"
+                      ? "bg-emerald-400 text-slate-950 hover:bg-emerald-300 shadow-md"
+                      : "border border-amber-400/60 bg-slate-800 text-white hover:bg-amber-500/20"
                   }`}
                 >
-                  <Play className="h-3 w-3 fill-current" />
-                  {isRec ? "Approve & Execute" : "Test Action"}
+                  <Play className="h-3.5 w-3.5 fill-current" />
+                  {isRec ? "Approve & Run Fix" : "Test This Fix"}
                 </button>
               </div>
             </div>

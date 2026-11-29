@@ -16,7 +16,7 @@ interface NodeBoxConfig {
   id: OrchestrationNodeId;
   label: string;
   sublabel: string;
-  tag?: "HAIKU" | "SONNET" | "SANDBOX";
+  tag?: "HAIKU" | "SONNET" | "SIM";
   x: number;
   y: number;
   w: number;
@@ -24,72 +24,72 @@ interface NodeBoxConfig {
 }
 
 const NODES: NodeBoxConfig[] = [
-  { id: "simulator", label: "Incident Simulator", sublabel: "Synthetic fault injector", tag: "SANDBOX", x: 155, y: 14, w: 200, h: 44 },
-  { id: "monitor", label: "Monitoring Agent", sublabel: "Severity & business triage", tag: "HAIKU", x: 155, y: 78, w: 200, h: 44 },
-  { id: "orchestrator", label: "Incident Orchestrator", sublabel: "Closed-loop state coordinator", x: 145, y: 142, w: 220, h: 42 },
-  { id: "investigator", label: "Investigation Agent", sublabel: "Iterative tool calls", tag: "SONNET", x: 20, y: 214, w: 204, h: 48 },
-  { id: "dependency", label: "Dependency Agent", sublabel: "Blast radius trace", tag: "HAIKU", x: 286, y: 214, w: 204, h: 48 },
-  { id: "evidence", label: "Evidence Store", sublabel: "Structured findings", x: 150, y: 290, w: 210, h: 40 },
-  { id: "hypotheses", label: "Root Cause Hypotheses", sublabel: "Confidence-ranked causes", x: 150, y: 350, w: 210, h: 40 },
-  { id: "critic", label: "Critic Agent", sublabel: "Adversarial decoy check", tag: "SONNET", x: 150, y: 412, w: 210, h: 46 },
-  { id: "planner", label: "Recovery Planner", sublabel: "Risk & rollback ranking", tag: "SONNET", x: 150, y: 486, w: 210, h: 46 },
-  { id: "approval", label: "Approval / Execute", sublabel: "Human-in-loop or autopilot", x: 150, y: 552, w: 210, h: 42 },
-  { id: "engine", label: "Simulation Engine", sublabel: "Mutates live telemetry", tag: "SANDBOX", x: 150, y: 614, w: 210, h: 44 },
-  { id: "verifier", label: "Verification Agent", sublabel: "Objective SLA gate", tag: "HAIKU", x: 150, y: 678, w: 210, h: 46 },
-  { id: "postmortem", label: "Postmortem", sublabel: "Executive + SRE report", tag: "HAIKU", x: 160, y: 752, w: 190, h: 44 },
+  { id: "simulator", label: "Incident Simulator", sublabel: "Triggers fake store outage", tag: "SIM", x: 120, y: 12, w: 250, h: 54 },
+  { id: "monitor", label: "Monitoring Agent", sublabel: "Spots outage & revenue loss", tag: "HAIKU", x: 120, y: 90, w: 250, h: 54 },
+  { id: "orchestrator", label: "Incident Orchestrator", sublabel: "Coordinates the AI team", x: 120, y: 168, w: 250, h: 52 },
+  { id: "investigator", label: "Investigation Agent", sublabel: "Checks logs, DB & deploys", tag: "SONNET", x: 10, y: 256, w: 226, h: 58 },
+  { id: "dependency", label: "Dependency Agent", sublabel: "Maps affected services", tag: "HAIKU", x: 254, y: 256, w: 226, h: 58 },
+  { id: "evidence", label: "Evidence Store", sublabel: "Verified facts collected", x: 120, y: 348, w: 250, h: 52 },
+  { id: "hypotheses", label: "Root Cause Guesses", sublabel: "Ranked likely causes", x: 120, y: 424, w: 250, h: 52 },
+  { id: "critic", label: "Critic Agent", sublabel: "Challenges weak guesses", tag: "SONNET", x: 120, y: 500, w: 250, h: 56 },
+  { id: "planner", label: "Recovery Planner", sublabel: "Ranks safe repair options", tag: "SONNET", x: 120, y: 592, w: 250, h: 56 },
+  { id: "approval", label: "Approval / Execute", sublabel: "You pick fix (or Autopilot)", x: 120, y: 672, w: 250, h: 52 },
+  { id: "engine", label: "Simulation Engine", sublabel: "Runs fix on live store", tag: "SIM", x: 120, y: 748, w: 250, h: 54 },
+  { id: "verifier", label: "Verification Agent", sublabel: "Checks if store truly healed", tag: "HAIKU", x: 120, y: 826, w: 250, h: 56 },
+  { id: "postmortem", label: "Final Report", sublabel: "Exec brief & tech timeline", tag: "HAIKU", x: 120, y: 918, w: 250, h: 54 },
 ];
 
 function getNodePalette(state: NodeVisualState) {
   switch (state) {
     case "active":
       return {
-        fill: "#18181b",
-        stroke: "#ffffff",
-        rail: "#ffffff",
+        fill: "#172554",
+        stroke: "#38bdf8",
+        rail: "#38bdf8",
         text: "#ffffff",
-        sub: "#d4d4d8",
-        tagBg: "#27272a",
-        tagText: "#fafafa",
+        sub: "#bae6fd",
+        tagBg: "#0c4a6e",
+        tagText: "#e0f2fe",
       };
     case "completed":
       return {
-        fill: "#0c1b15",
-        stroke: "#10b981",
-        rail: "#10b981",
-        text: "#ecfdf5",
-        sub: "#6ee7b7",
-        tagBg: "#064e3b",
-        tagText: "#a7f3d0",
+        fill: "#0f2922",
+        stroke: "#34d399",
+        rail: "#34d399",
+        text: "#ffffff",
+        sub: "#a7f3d0",
+        tagBg: "#065f46",
+        tagText: "#d1fae5",
       };
     case "warning":
       return {
-        fill: "#211708",
-        stroke: "#f59e0b",
-        rail: "#f59e0b",
-        text: "#fffbeb",
-        sub: "#fcd34d",
-        tagBg: "#451a03",
-        tagText: "#fde68a",
+        fill: "#2c1f0a",
+        stroke: "#fbbf24",
+        rail: "#fbbf24",
+        text: "#ffffff",
+        sub: "#fde68a",
+        tagBg: "#78350f",
+        tagText: "#fef3c7",
       };
     case "rejected":
       return {
-        fill: "#230c12",
-        stroke: "#f43f5e",
-        rail: "#f43f5e",
-        text: "#fff1f2",
-        sub: "#fda4af",
-        tagBg: "#4c0519",
-        tagText: "#fecdd3",
+        fill: "#33111c",
+        stroke: "#fb7185",
+        rail: "#fb7185",
+        text: "#ffffff",
+        sub: "#fecdd3",
+        tagBg: "#881337",
+        tagText: "#ffe4e6",
       };
     default:
       return {
-        fill: "#121216",
-        stroke: "#27272a",
-        rail: "#3f3f46",
-        text: "#e4e4e7",
-        sub: "#71717a",
-        tagBg: "#18181b",
-        tagText: "#a1a1aa",
+        fill: "#1e2638",
+        stroke: "#475569",
+        rail: "#64748b",
+        text: "#f8fafc",
+        sub: "#cbd5e1",
+        tagBg: "#0f172a",
+        tagText: "#e2e8f0",
       };
   }
 }
@@ -106,30 +106,30 @@ export function OrchestrationGraph({
   const isLit = (id: OrchestrationNodeId) => nodeStates[id] !== "idle";
 
   return (
-    <div className="flex h-full flex-col rounded-xl border border-white/[0.08] bg-[#111114]">
+    <div className="flex h-full flex-col rounded-xl border border-slate-700/80 bg-[#161c2a] shadow-md">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-3">
+      <div className="flex items-center justify-between border-b border-slate-700/70 px-4 py-3.5">
         <div>
-          <h2 className="text-xs font-semibold tracking-wide text-zinc-100">
-            Orchestration Graph
+          <h2 className="text-sm font-bold text-white">
+            Step 2 · Live AI Team Flowchart
           </h2>
-          <p className="mt-0.5 text-[11px] text-zinc-500">
-            Detect · Investigate · Challenge · Act · Verify
+          <p className="mt-0.5 text-xs text-slate-300">
+            Watch each AI specialist hand off work &amp; double-check results
           </p>
         </div>
-        <div className="flex items-center gap-1.5 font-mono text-[10px]">
+        <div className="flex shrink-0 items-center gap-1.5 font-mono text-[11px]">
           {criticLoopCount > 0 && (
-            <span className="rounded-md border border-amber-500/35 bg-amber-500/10 px-2 py-0.5 text-amber-300">
-              Critic ×{criticLoopCount}
+            <span className="whitespace-nowrap rounded-md border border-amber-400/50 bg-amber-500/20 px-2 py-0.5 font-semibold text-amber-200">
+              Critic Loop ×{criticLoopCount}
             </span>
           )}
           {verifyLoopCount > 0 && (
-            <span className="rounded-md border border-rose-500/35 bg-rose-500/10 px-2 py-0.5 text-rose-300">
+            <span className="whitespace-nowrap rounded-md border border-rose-400/50 bg-rose-500/20 px-2 py-0.5 font-semibold text-rose-200">
               Verify Retry ×{verifyLoopCount}
             </span>
           )}
           {criticLoopCount === 0 && verifyLoopCount === 0 && (
-            <span className="rounded-md border border-white/[0.08] bg-zinc-900 px-2 py-0.5 text-zinc-400">
+            <span className="whitespace-nowrap rounded-md border border-slate-600 bg-slate-800 px-2.5 py-0.5 font-semibold text-slate-200">
               Closed Loop
             </span>
           )}
@@ -137,9 +137,9 @@ export function OrchestrationGraph({
       </div>
 
       {/* Dot-grid node canvas */}
-      <div className="bg-dot-grid flex flex-1 items-center justify-center px-2 py-3">
+      <div className="bg-dot-grid flex flex-1 items-center justify-center px-2 py-2.5">
         <svg
-          viewBox="0 0 510 810"
+          viewBox="0 0 490 984"
           className="h-auto w-full"
           role="img"
           aria-label="BLACKBOX Multi-Agent Closed-Loop Orchestration Diagram"
@@ -150,247 +150,247 @@ export function OrchestrationGraph({
               viewBox="0 0 10 10"
               refX="8"
               refY="5"
-              markerWidth="5.5"
-              markerHeight="5.5"
+              markerWidth="6"
+              markerHeight="6"
               orient="auto-start-reverse"
             >
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#52525b" />
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
             </marker>
             <marker
               id="bb-arrow-active"
               viewBox="0 0 10 10"
               refX="8"
               refY="5"
-              markerWidth="5.5"
-              markerHeight="5.5"
+              markerWidth="6"
+              markerHeight="6"
               orient="auto-start-reverse"
             >
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#e4e4e7" />
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
             </marker>
             <marker
               id="bb-arrow-emerald"
               viewBox="0 0 10 10"
               refX="8"
               refY="5"
-              markerWidth="5.5"
-              markerHeight="5.5"
+              markerWidth="6"
+              markerHeight="6"
               orient="auto-start-reverse"
             >
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
             </marker>
             <marker
               id="bb-arrow-amber"
               viewBox="0 0 10 10"
               refX="8"
               refY="5"
-              markerWidth="5.5"
-              markerHeight="5.5"
+              markerWidth="6"
+              markerHeight="6"
               orient="auto-start-reverse"
             >
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b" />
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24" />
             </marker>
             <marker
               id="bb-arrow-rose"
               viewBox="0 0 10 10"
               refX="8"
               refY="5"
-              markerWidth="5.5"
-              markerHeight="5.5"
+              markerWidth="6"
+              markerHeight="6"
               orient="auto-start-reverse"
             >
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e" />
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185" />
             </marker>
           </defs>
 
           {/* Forward Edges */}
           <line
-            x1="255"
-            y1="58"
-            x2="255"
-            y2="76"
-            stroke={isLit("monitor") ? "#e4e4e7" : "#3f3f46"}
-            strokeWidth="1.5"
+            x1="245"
+            y1="66"
+            x2="245"
+            y2="88"
+            stroke={isLit("monitor") ? "#38bdf8" : "#64748b"}
+            strokeWidth="2"
             markerEnd={isLit("monitor") ? "url(#bb-arrow-active)" : "url(#bb-arrow-muted)"}
           />
           <line
-            x1="255"
-            y1="122"
-            x2="255"
-            y2="140"
-            stroke={isLit("orchestrator") ? "#e4e4e7" : "#3f3f46"}
-            strokeWidth="1.5"
+            x1="245"
+            y1="144"
+            x2="245"
+            y2="166"
+            stroke={isLit("orchestrator") ? "#38bdf8" : "#64748b"}
+            strokeWidth="2"
             markerEnd={isLit("orchestrator") ? "url(#bb-arrow-active)" : "url(#bb-arrow-muted)"}
           />
 
           {/* Orchestrator -> Parallel Branches */}
           <path
-            d="M 210 184 C 170 194, 122 194, 122 212"
+            d="M 195 220 C 160 232, 123 232, 123 254"
             fill="none"
-            stroke={isLit("investigator") ? "#e4e4e7" : "#3f3f46"}
-            strokeWidth="1.5"
+            stroke={isLit("investigator") ? "#38bdf8" : "#64748b"}
+            strokeWidth="2"
             markerEnd={isLit("investigator") ? "url(#bb-arrow-active)" : "url(#bb-arrow-muted)"}
           />
           <path
-            d="M 300 184 C 340 194, 388 194, 388 212"
+            d="M 295 220 C 330 232, 367 232, 367 254"
             fill="none"
-            stroke={isLit("dependency") ? "#e4e4e7" : "#3f3f46"}
-            strokeWidth="1.5"
+            stroke={isLit("dependency") ? "#38bdf8" : "#64748b"}
+            strokeWidth="2"
             markerEnd={isLit("dependency") ? "url(#bb-arrow-active)" : "url(#bb-arrow-muted)"}
           />
           <rect
-            x="222"
-            y="190"
-            width="66"
-            height="16"
-            rx="4"
-            fill="#09090b"
-            stroke="#27272a"
+            x="204"
+            y="227"
+            width="82"
+            height="20"
+            rx="5"
+            fill="#0f172a"
+            stroke="#475569"
           />
           <text
-            x="255"
-            y="201"
+            x="245"
+            y="241"
             textAnchor="middle"
-            fontSize="8.5"
-            fontWeight="600"
-            letterSpacing="0.08em"
-            fill="#a1a1aa"
+            fontSize="10"
+            fontWeight="700"
+            letterSpacing="0.06em"
+            fill="#e2e8f0"
           >
             PARALLEL
           </text>
 
           {/* Parallel -> Evidence */}
           <path
-            d="M 122 262 C 122 278, 195 276, 212 288"
+            d="M 123 314 C 123 332, 185 332, 202 346"
             fill="none"
-            stroke={isLit("evidence") ? "#e4e4e7" : "#3f3f46"}
-            strokeWidth="1.5"
+            stroke={isLit("evidence") ? "#38bdf8" : "#64748b"}
+            strokeWidth="2"
             markerEnd={isLit("evidence") ? "url(#bb-arrow-active)" : "url(#bb-arrow-muted)"}
           />
           <path
-            d="M 388 262 C 388 278, 315 276, 298 288"
+            d="M 367 314 C 367 332, 305 332, 288 346"
             fill="none"
-            stroke={isLit("evidence") ? "#e4e4e7" : "#3f3f46"}
-            strokeWidth="1.5"
+            stroke={isLit("evidence") ? "#38bdf8" : "#64748b"}
+            strokeWidth="2"
             markerEnd={isLit("evidence") ? "url(#bb-arrow-active)" : "url(#bb-arrow-muted)"}
           />
 
           {/* Evidence -> Hypotheses -> Critic */}
           <line
-            x1="255"
-            y1="330"
-            x2="255"
-            y2="348"
-            stroke={isLit("hypotheses") ? "#e4e4e7" : "#3f3f46"}
-            strokeWidth="1.5"
+            x1="245"
+            y1="400"
+            x2="245"
+            y2="422"
+            stroke={isLit("hypotheses") ? "#38bdf8" : "#64748b"}
+            strokeWidth="2"
             markerEnd={isLit("hypotheses") ? "url(#bb-arrow-active)" : "url(#bb-arrow-muted)"}
           />
           <line
-            x1="255"
-            y1="390"
-            x2="255"
-            y2="410"
-            stroke={isLit("critic") ? "#e4e4e7" : "#3f3f46"}
-            strokeWidth="1.5"
+            x1="245"
+            y1="476"
+            x2="245"
+            y2="498"
+            stroke={isLit("critic") ? "#38bdf8" : "#64748b"}
+            strokeWidth="2"
             markerEnd={isLit("critic") ? "url(#bb-arrow-active)" : "url(#bb-arrow-muted)"}
           />
 
           {/* Critic -> Planner (Verified) */}
           <line
-            x1="255"
-            y1="458"
-            x2="255"
-            y2="484"
-            stroke={isLit("planner") ? "#10b981" : "#3f3f46"}
-            strokeWidth="1.5"
+            x1="245"
+            y1="556"
+            x2="245"
+            y2="590"
+            stroke={isLit("planner") ? "#34d399" : "#64748b"}
+            strokeWidth="2"
             markerEnd={isLit("planner") ? "url(#bb-arrow-emerald)" : "url(#bb-arrow-muted)"}
           />
           <rect
-            x="197"
-            y="462"
-            width="116"
-            height="17"
-            rx="4"
-            fill="#09090b"
-            stroke={isLit("planner") ? "#10b981" : "#27272a"}
+            x="178"
+            y="562"
+            width="134"
+            height="21"
+            rx="5"
+            fill="#0f172a"
+            stroke={isLit("planner") ? "#34d399" : "#475569"}
           />
           <text
-            x="255"
-            y="473.5"
+            x="245"
+            y="576"
             textAnchor="middle"
-            fontSize="8.5"
-            fontWeight="600"
-            fill={isLit("planner") ? "#6ee7b7" : "#71717a"}
+            fontSize="10.5"
+            fontWeight="700"
+            fill={isLit("planner") ? "#6ee7b7" : "#e2e8f0"}
           >
             Hypothesis verified
           </text>
 
           {/* Planner -> Approval -> Engine -> Verifier */}
           <line
-            x1="255"
-            y1="532"
-            x2="255"
-            y2="550"
-            stroke={isLit("approval") ? "#e4e4e7" : "#3f3f46"}
-            strokeWidth="1.5"
+            x1="245"
+            y1="648"
+            x2="245"
+            y2="670"
+            stroke={isLit("approval") ? "#38bdf8" : "#64748b"}
+            strokeWidth="2"
             markerEnd={isLit("approval") ? "url(#bb-arrow-active)" : "url(#bb-arrow-muted)"}
           />
           <line
-            x1="255"
-            y1="594"
-            x2="255"
-            y2="612"
-            stroke={isLit("engine") ? "#e4e4e7" : "#3f3f46"}
-            strokeWidth="1.5"
+            x1="245"
+            y1="724"
+            x2="245"
+            y2="746"
+            stroke={isLit("engine") ? "#38bdf8" : "#64748b"}
+            strokeWidth="2"
             markerEnd={isLit("engine") ? "url(#bb-arrow-active)" : "url(#bb-arrow-muted)"}
           />
           <line
-            x1="255"
-            y1="658"
-            x2="255"
-            y2="676"
-            stroke={isLit("verifier") ? "#e4e4e7" : "#3f3f46"}
-            strokeWidth="1.5"
+            x1="245"
+            y1="802"
+            x2="245"
+            y2="824"
+            stroke={isLit("verifier") ? "#38bdf8" : "#64748b"}
+            strokeWidth="2"
             markerEnd={isLit("verifier") ? "url(#bb-arrow-active)" : "url(#bb-arrow-muted)"}
           />
 
           {/* Verifier -> Postmortem (Resolved) */}
           <line
-            x1="255"
-            y1="724"
-            x2="255"
-            y2="750"
-            stroke={isLit("postmortem") ? "#10b981" : "#3f3f46"}
-            strokeWidth="1.5"
+            x1="245"
+            y1="882"
+            x2="245"
+            y2="916"
+            stroke={isLit("postmortem") ? "#34d399" : "#64748b"}
+            strokeWidth="2"
             markerEnd={isLit("postmortem") ? "url(#bb-arrow-emerald)" : "url(#bb-arrow-muted)"}
           />
           <rect
-            x="219"
-            y="728"
-            width="72"
-            height="17"
-            rx="4"
-            fill="#09090b"
-            stroke={isLit("postmortem") ? "#10b981" : "#27272a"}
+            x="198"
+            y="888"
+            width="94"
+            height="21"
+            rx="5"
+            fill="#0f172a"
+            stroke={isLit("postmortem") ? "#34d399" : "#475569"}
           />
           <text
-            x="255"
-            y="739.5"
+            x="245"
+            y="902"
             textAnchor="middle"
-            fontSize="8.5"
-            fontWeight="600"
-            fill={isLit("postmortem") ? "#6ee7b7" : "#71717a"}
+            fontSize="10.5"
+            fontWeight="700"
+            fill={isLit("postmortem") ? "#6ee7b7" : "#e2e8f0"}
           >
             Resolved
           </text>
 
           {/* LOOP 1: Critic -> Investigator (Insufficient evidence) */}
           <path
-            d="M 150 435 C 52 435, 52 340, 52 264"
+            d="M 120 528 C 44 528, 44 415, 44 316"
             fill="none"
-            stroke={criticLoopActive || criticLoopCount > 0 ? "#f59e0b" : "#3f3f46"}
-            strokeWidth={criticLoopActive ? "2.4" : criticLoopCount > 0 ? "1.8" : "1.3"}
+            stroke={criticLoopActive || criticLoopCount > 0 ? "#fbbf24" : "#94a3b8"}
+            strokeWidth={criticLoopActive ? "2.6" : criticLoopCount > 0 ? "2.1" : "1.6"}
             className={criticLoopActive ? "animate-dash-flow" : ""}
-            strokeDasharray={criticLoopActive ? undefined : "4 4"}
+            strokeDasharray={criticLoopActive ? undefined : "5 4"}
             markerEnd={
               criticLoopActive || criticLoopCount > 0
                 ? "url(#bb-arrow-amber)"
@@ -398,43 +398,43 @@ export function OrchestrationGraph({
             }
           />
           <rect
-            x="6"
-            y="336"
-            width="92"
-            height="28"
-            rx="5"
-            fill={criticLoopActive || criticLoopCount > 0 ? "#211708" : "#09090b"}
-            stroke={criticLoopActive || criticLoopCount > 0 ? "#f59e0b" : "#27272a"}
+            x="4"
+            y="404"
+            width="102"
+            height="36"
+            rx="6"
+            fill={criticLoopActive || criticLoopCount > 0 ? "#451a03" : "#1e293b"}
+            stroke={criticLoopActive || criticLoopCount > 0 ? "#fbbf24" : "#64748b"}
           />
           <text
-            x="52"
-            y="348.5"
+            x="55"
+            y="419"
             textAnchor="middle"
-            fontSize="8.5"
-            fontWeight="600"
-            fill={criticLoopActive || criticLoopCount > 0 ? "#fcd34d" : "#71717a"}
+            fontSize="10"
+            fontWeight="700"
+            fill={criticLoopActive || criticLoopCount > 0 ? "#fef3c7" : "#f8fafc"}
           >
             Insufficient
           </text>
           <text
-            x="52"
-            y="359"
+            x="55"
+            y="433"
             textAnchor="middle"
-            fontSize="8.5"
-            fontWeight="600"
-            fill={criticLoopActive || criticLoopCount > 0 ? "#fcd34d" : "#71717a"}
+            fontSize="10"
+            fontWeight="700"
+            fill={criticLoopActive || criticLoopCount > 0 ? "#fef3c7" : "#f8fafc"}
           >
             evidence {criticLoopCount > 0 ? `(×${criticLoopCount})` : ""}
           </text>
 
           {/* LOOP 2: Verification -> Orchestrator (Not resolved) */}
           <path
-            d="M 360 701 C 484 701, 484 163, 367 163"
+            d="M 370 854 C 472 854, 472 194, 372 194"
             fill="none"
-            stroke={verifyLoopActive || verifyLoopCount > 0 ? "#f43f5e" : "#3f3f46"}
-            strokeWidth={verifyLoopActive ? "2.4" : verifyLoopCount > 0 ? "1.8" : "1.3"}
+            stroke={verifyLoopActive || verifyLoopCount > 0 ? "#fb7185" : "#94a3b8"}
+            strokeWidth={verifyLoopActive ? "2.6" : verifyLoopCount > 0 ? "2.1" : "1.6"}
             className={verifyLoopActive ? "animate-dash-flow" : ""}
-            strokeDasharray={verifyLoopActive ? undefined : "4 4"}
+            strokeDasharray={verifyLoopActive ? undefined : "5 4"}
             markerEnd={
               verifyLoopActive || verifyLoopCount > 0
                 ? "url(#bb-arrow-rose)"
@@ -442,21 +442,21 @@ export function OrchestrationGraph({
             }
           />
           <rect
-            x="412"
-            y="436"
-            width="90"
-            height="24"
-            rx="5"
-            fill={verifyLoopActive || verifyLoopCount > 0 ? "#230c12" : "#09090b"}
-            stroke={verifyLoopActive || verifyLoopCount > 0 ? "#f43f5e" : "#27272a"}
+            x="384"
+            y="530"
+            width="102"
+            height="32"
+            rx="6"
+            fill={verifyLoopActive || verifyLoopCount > 0 ? "#4c0519" : "#1e293b"}
+            stroke={verifyLoopActive || verifyLoopCount > 0 ? "#fb7185" : "#64748b"}
           />
           <text
-            x="457"
-            y="451"
+            x="435"
+            y="549.5"
             textAnchor="middle"
-            fontSize="8.5"
-            fontWeight="600"
-            fill={verifyLoopActive || verifyLoopCount > 0 ? "#fda4af" : "#71717a"}
+            fontSize="10"
+            fontWeight="700"
+            fill={verifyLoopActive || verifyLoopCount > 0 ? "#ffe4e6" : "#f8fafc"}
           >
             Not resolved {verifyLoopCount > 0 ? `(×${verifyLoopCount})` : ""}
           </text>
@@ -479,14 +479,14 @@ export function OrchestrationGraph({
               <g key={node.id}>
                 {isActive && (
                   <rect
-                    x={node.x - 3.5}
-                    y={node.y - 3.5}
-                    width={node.w + 7}
-                    height={node.h + 7}
-                    rx="11"
+                    x={node.x - 4}
+                    y={node.y - 4}
+                    width={node.w + 8}
+                    height={node.h + 8}
+                    rx="12"
                     fill="none"
-                    stroke="#ffffff"
-                    strokeWidth="1.6"
+                    stroke="#38bdf8"
+                    strokeWidth="2.4"
                     className="animate-node-pulse"
                   />
                 )}
@@ -495,60 +495,61 @@ export function OrchestrationGraph({
                   y={node.y}
                   width={node.w}
                   height={node.h}
-                  rx="8"
+                  rx="10"
                   fill={palette.fill}
                   stroke={palette.stroke}
-                  strokeWidth={isActive ? "1.6" : "1.1"}
+                  strokeWidth={isActive ? "2.2" : "1.4"}
                 />
-                {/* Crisp left status rail */}
+                {/* Crisp left status bar */}
                 <rect
-                  x={node.x + 1}
-                  y={node.y + 6}
-                  width="3"
-                  height={node.h - 12}
-                  rx="1.5"
+                  x={node.x + 2}
+                  y={node.y + 7}
+                  width="4"
+                  height={node.h - 14}
+                  rx="2"
                   fill={palette.rail}
                 />
                 <text
-                  x={node.x + 12}
-                  y={node.y + (node.h > 42 ? 19 : 17)}
+                  x={node.x + 15}
+                  y={node.y + (node.h >= 54 ? 23.5 : 22)}
                   textAnchor="start"
-                  fontSize="11.5"
-                  fontWeight="600"
+                  fontSize="13.5"
+                  fontWeight="700"
                   fill={palette.text}
                 >
                   {node.label}
                 </text>
                 <text
-                  x={node.x + 12}
-                  y={node.y + (node.h > 42 ? 34.5 : 31.5)}
+                  x={node.x + 15}
+                  y={node.y + (node.h >= 54 ? 42 : 39.5)}
                   textAnchor="start"
-                  fontSize="9.8"
+                  fontSize="11.2"
+                  fontWeight="500"
                   fill={palette.sub}
                 >
                   {dynamicSub}
                 </text>
 
-                {/* Model / Engine tag pill */}
+                {/* Model / Simulator badge */}
                 {node.tag && (
                   <g>
                     <rect
-                      x={node.x + node.w - 54}
-                      y={node.y + 7}
-                      width="47"
-                      height="15"
-                      rx="3.5"
+                      x={node.x + node.w - 56}
+                      y={node.y + 8}
+                      width="48"
+                      height="17"
+                      rx="4"
                       fill={palette.tagBg}
                       stroke={palette.stroke}
-                      strokeWidth="0.6"
+                      strokeWidth="0.9"
                     />
                     <text
-                      x={node.x + node.w - 30.5}
-                      y={node.y + 17}
+                      x={node.x + node.w - 32}
+                      y={node.y + 19.5}
                       textAnchor="middle"
-                      fontSize="7.5"
+                      fontSize="8.5"
                       fontWeight="700"
-                      letterSpacing="0.06em"
+                      letterSpacing="0.05em"
                       fill={palette.tagText}
                     >
                       {node.tag}
@@ -561,23 +562,23 @@ export function OrchestrationGraph({
         </svg>
       </div>
 
-      {/* Minimal Legend Footer */}
-      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 border-t border-white/[0.06] px-4 py-2.5 text-[10px] text-zinc-500">
+      {/* Clear High-Contrast Legend Footer */}
+      <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 border-t border-slate-700/70 px-4 py-3 text-xs font-medium text-slate-200">
         <span className="flex items-center gap-1.5">
-          <span className="h-2 w-2 rounded-full bg-white" />
-          Active
+          <span className="h-2.5 w-2.5 rounded-full bg-sky-400" />
+          Running Now
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="h-2 w-2 rounded-full bg-emerald-500" />
-          Verified
+          <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
+          Completed
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="h-2 w-2 rounded-full bg-amber-500" />
-          Critic Loop
+          <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
+          Critic Challenge
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="h-2 w-2 rounded-full bg-rose-500" />
-          Verify Retry
+          <span className="h-2.5 w-2.5 rounded-full bg-rose-400" />
+          Fix Failed (Retry)
         </span>
       </div>
     </div>

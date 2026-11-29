@@ -50,34 +50,34 @@ export function AgentFeed({
     setExpandedTools((prev) => ({ ...prev, [id]: !prev[id] }));
 
   return (
-    <div className="rounded-xl border border-white/[0.08] bg-[#111114] p-4">
+    <div className="rounded-xl border border-slate-700/80 bg-[#161c2a] p-4 shadow-md">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <Bot className="h-3.5 w-3.5 text-zinc-400" />
-          <h2 className="text-xs font-semibold tracking-wide text-zinc-100">
-            Agent Reasoning &amp; Evidence Stream
+          <Bot className="h-4 w-4 text-sky-400" />
+          <h2 className="text-sm font-bold text-white">
+            Step 3 · What the AI Team Found
           </h2>
         </div>
 
-        <div className="flex rounded-lg border border-white/[0.08] bg-zinc-950 p-0.5 text-[11px]">
+        <div className="flex rounded-lg border border-slate-600/80 bg-[#111622] p-0.5 text-xs">
           <button
             type="button"
             onClick={() => setActiveTab("timeline")}
-            className={`rounded-md px-2.5 py-1 font-medium transition ${
+            className={`rounded-md px-2.5 py-1 font-semibold transition ${
               activeTab === "timeline"
-                ? "bg-zinc-800 text-white"
-                : "text-zinc-500 hover:text-zinc-300"
+                ? "bg-white text-slate-950"
+                : "text-slate-300 hover:text-white"
             }`}
           >
-            Steps ({events.length})
+            Activity ({events.length})
           </button>
           <button
             type="button"
             onClick={() => setActiveTab("evidence")}
-            className={`rounded-md px-2.5 py-1 font-medium transition ${
+            className={`rounded-md px-2.5 py-1 font-semibold transition ${
               activeTab === "evidence"
-                ? "bg-zinc-800 text-white"
-                : "text-zinc-500 hover:text-zinc-300"
+                ? "bg-white text-slate-950"
+                : "text-slate-300 hover:text-white"
             }`}
           >
             Evidence ({evidence.length})
@@ -85,13 +85,13 @@ export function AgentFeed({
           <button
             type="button"
             onClick={() => setActiveTab("hypotheses")}
-            className={`rounded-md px-2.5 py-1 font-medium transition ${
+            className={`rounded-md px-2.5 py-1 font-semibold transition ${
               activeTab === "hypotheses"
-                ? "bg-zinc-800 text-white"
-                : "text-zinc-500 hover:text-zinc-300"
+                ? "bg-white text-slate-950"
+                : "text-slate-300 hover:text-white"
             }`}
           >
-            Hypotheses ({hypotheses.length})
+            Root Causes ({hypotheses.length})
           </button>
         </div>
       </div>
@@ -102,34 +102,34 @@ export function AgentFeed({
           {verificationHistory.map((v, idx) => (
             <div
               key={`${v.executedActionId}-${idx}`}
-              className={`rounded-lg border p-3 text-xs ${
+              className={`rounded-xl border p-3.5 text-xs ${
                 v.verdict === "RESOLVED"
-                  ? "border-emerald-500/35 bg-emerald-500/[0.06]"
-                  : "border-rose-500/40 bg-rose-500/[0.07]"
+                  ? "border-emerald-400/50 bg-emerald-950/35"
+                  : "border-rose-400/60 bg-rose-950/40"
               }`}
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="flex items-center gap-1.5 font-semibold text-zinc-100">
+                <span className="flex items-center gap-1.5 text-sm font-bold text-white">
                   {v.verdict === "RESOLVED" ? (
-                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+                    <CheckCircle2 className="h-4 w-4 text-emerald-400" />
                   ) : (
-                    <XCircle className="h-3.5 w-3.5 text-rose-400" />
+                    <XCircle className="h-4 w-4 text-rose-400" />
                   )}
                   Verification #{idx + 1}: {v.verdict}
                 </span>
-                <span className="font-mono text-[10px] tabular-nums text-zinc-300">
-                  Err {v.metricsComparison.beforeErrorPct}% →{" "}
-                  {v.metricsComparison.afterErrorPct}% · P95{" "}
+                <span className="font-mono text-xs font-semibold tabular-nums text-slate-100">
+                  Errors {v.metricsComparison.beforeErrorPct}% →{" "}
+                  {v.metricsComparison.afterErrorPct}% · Speed{" "}
                   {v.metricsComparison.beforeLatencyMs}ms →{" "}
                   {v.metricsComparison.afterLatencyMs}ms
                 </span>
               </div>
-              <p className="mt-1 text-[11px] leading-relaxed text-zinc-300">
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-100">
                 {v.summary}
               </p>
               {v.reasonIfNotResolved && (
-                <p className="mt-1 text-[11px] font-medium text-rose-300">
-                  Loop-Back: {v.reasonIfNotResolved}
+                <p className="mt-1.5 text-xs font-semibold text-rose-200">
+                  Why it looped back: {v.reasonIfNotResolved}
                 </p>
               )}
             </div>
@@ -138,17 +138,18 @@ export function AgentFeed({
       )}
 
       {activeTab === "timeline" && (
-        <div className="max-h-[340px] space-y-2 overflow-y-auto pr-1">
+        <div className="max-h-[360px] space-y-2.5 overflow-y-auto pr-1">
           {events.length === 0 ? (
-            <div className="rounded-lg border border-white/[0.06] bg-zinc-950/70 p-4">
+            <div className="rounded-xl border border-slate-700/80 bg-[#111622] p-4">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <div className="text-xs font-semibold text-zinc-100">
-                    Ready for Closed-Loop Incident Response
+                  <div className="text-sm font-bold text-white">
+                    What Makes This Different From a Normal Chatbot?
                   </div>
-                  <p className="mt-1 max-w-md text-[11px] leading-relaxed text-zinc-400">
-                    Unlike chat assistants that guess a fix and stop, BLACKBOX
-                    runs a real 6-stage loop against live simulated telemetry.
+                  <p className="mt-1 text-xs leading-relaxed text-slate-200">
+                    Instead of guessing an answer and stopping, BLACKBOX runs a
+                    real team of 7 AI specialists that check each other&apos;s
+                    work and prove the fix actually worked.
                   </p>
                 </div>
                 {onRunFlagship && (
@@ -156,40 +157,40 @@ export function AgentFeed({
                     type="button"
                     disabled={isBusy}
                     onClick={onRunFlagship}
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-zinc-950 hover:bg-zinc-200 transition disabled:opacity-50"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-sky-400 px-3.5 py-2 text-xs font-bold text-slate-950 hover:bg-sky-300 transition disabled:opacity-50"
                   >
-                    <Play className="h-3 w-3 fill-current" />
-                    Run Flagship Demo
+                    <Play className="h-3.5 w-3.5 fill-current" />
+                    Try Flagship Demo
                   </button>
                 )}
               </div>
 
-              <div className="mt-3.5 grid grid-cols-1 gap-2 sm:grid-cols-3">
-                <div className="rounded-md border border-white/[0.06] bg-zinc-900/50 p-2.5">
-                  <div className="font-mono text-[10px] font-semibold text-amber-400">
-                    01 · CRITIC LOOP
+              <div className="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                <div className="rounded-lg border border-amber-400/35 bg-amber-500/10 p-3">
+                  <div className="text-xs font-bold text-amber-200">
+                    1. Catches False Alarms
                   </div>
-                  <p className="mt-1 text-[11px] leading-snug text-zinc-400">
-                    Challenges shallow decoy deploys and demands deep DB/cache
-                    proof.
+                  <p className="mt-1 text-xs leading-relaxed text-slate-200">
+                    A Critic Agent rejects weak guesses and forces deeper checks
+                    before touching production.
                   </p>
                 </div>
-                <div className="rounded-md border border-white/[0.06] bg-zinc-900/50 p-2.5">
-                  <div className="font-mono text-[10px] font-semibold text-rose-400">
-                    02 · WRONG-FIX TEST
+                <div className="rounded-lg border border-rose-400/35 bg-rose-500/10 p-3">
+                  <div className="text-xs font-bold text-rose-200">
+                    2. Proves the Fix Worked
                   </div>
-                  <p className="mt-1 text-[11px] leading-snug text-zinc-400">
-                    Try a naive fix at Approval to watch Verification catch the
-                    relapse.
+                  <p className="mt-1 text-xs leading-relaxed text-slate-200">
+                    Try clicking a &ldquo;Wrong Fix&rdquo; to see BLACKBOX catch
+                    the failure and try again.
                   </p>
                 </div>
-                <div className="rounded-md border border-white/[0.06] bg-zinc-900/50 p-2.5">
-                  <div className="font-mono text-[10px] font-semibold text-emerald-400">
-                    03 · EXEC BRIEF
+                <div className="rounded-lg border border-emerald-400/35 bg-emerald-500/10 p-3">
+                  <div className="text-xs font-bold text-emerald-200">
+                    3. Plain-English Report
                   </div>
-                  <p className="mt-1 text-[11px] leading-snug text-zinc-400">
-                    Generates plain-English revenue impact + full SRE
-                    postmortem.
+                  <p className="mt-1 text-xs leading-relaxed text-slate-200">
+                    Writes an Executive Brief (revenue saved) plus a full
+                    engineering timeline.
                   </p>
                 </div>
               </div>
@@ -199,80 +200,80 @@ export function AgentFeed({
               const isOpen = expandedTools[ev.id] ?? true;
               const border =
                 ev.status === "rejected"
-                  ? "border-rose-500/40 bg-rose-500/[0.05]"
+                  ? "border-rose-400/60 bg-rose-950/30"
                   : ev.status === "warning"
-                    ? "border-amber-500/40 bg-amber-500/[0.05]"
+                    ? "border-amber-400/60 bg-amber-950/30"
                     : ev.status === "running"
-                      ? "border-white/25 bg-zinc-900"
-                      : "border-white/[0.06] bg-zinc-950/60";
+                      ? "border-sky-400 bg-sky-950/30"
+                      : "border-slate-700/80 bg-[#1c2333]";
 
               return (
-                <div key={ev.id} className={`rounded-lg border p-3 ${border}`}>
+                <div key={ev.id} className={`rounded-xl border p-3.5 ${border}`}>
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       {ev.status === "rejected" ? (
-                        <XCircle className="h-3.5 w-3.5 text-rose-400" />
+                        <XCircle className="h-4 w-4 text-rose-400" />
                       ) : ev.status === "warning" ? (
-                        <ShieldAlert className="h-3.5 w-3.5 text-amber-400" />
+                        <ShieldAlert className="h-4 w-4 text-amber-400" />
                       ) : ev.status === "running" ? (
-                        <span className="h-2 w-2 rounded-full bg-white animate-ping" />
+                        <span className="h-2.5 w-2.5 rounded-full bg-sky-400 animate-ping" />
                       ) : (
-                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+                        <CheckCircle2 className="h-4 w-4 text-emerald-400" />
                       )}
-                      <span className="text-xs font-semibold text-zinc-100">
+                      <span className="text-xs font-bold text-white">
                         {ev.agentName}
                       </span>
                       {ev.round && (
-                        <span className="rounded bg-zinc-800 px-1.5 py-0.5 font-mono text-[10px] text-zinc-300">
-                          R{ev.round}
+                        <span className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-slate-200">
+                          Round {ev.round}
                         </span>
                       )}
                       {ev.model && (
-                        <span className="rounded border border-white/[0.08] bg-zinc-900 px-1.5 py-0.5 font-mono text-[10px] text-zinc-400">
+                        <span className="rounded border border-slate-600 bg-slate-900 px-1.5 py-0.5 font-mono text-[11px] text-sky-300">
                           {ev.model}
                         </span>
                       )}
                     </div>
-                    <span className="font-mono text-[10px] tabular-nums text-zinc-500">
+                    <span className="font-mono text-[11px] tabular-nums text-slate-400">
                       {ev.timestamp}
                     </span>
                   </div>
 
-                  <div className="mt-1 text-xs font-medium text-zinc-200">
+                  <div className="mt-1.5 text-[13px] font-bold text-white">
                     {ev.title}
                   </div>
-                  <p className="mt-0.5 text-[11px] leading-relaxed text-zinc-400">
+                  <p className="mt-1 text-xs leading-relaxed text-slate-200">
                     {ev.detail}
                   </p>
 
                   {ev.toolCalls && ev.toolCalls.length > 0 && (
-                    <div className="mt-2">
+                    <div className="mt-2.5">
                       <button
                         type="button"
                         onClick={() => toggleTool(ev.id)}
-                        className="flex items-center gap-1 text-[10px] font-medium text-zinc-300 hover:text-white"
+                        className="flex items-center gap-1.5 text-xs font-semibold text-sky-300 hover:text-sky-200"
                       >
                         {isOpen ? (
-                          <ChevronDown className="h-3 w-3" />
+                          <ChevronDown className="h-3.5 w-3.5" />
                         ) : (
-                          <ChevronRight className="h-3 w-3" />
+                          <ChevronRight className="h-3.5 w-3.5" />
                         )}
-                        <Wrench className="h-3 w-3 text-zinc-500" />
-                        {ev.toolCalls.length} tool call
+                        <Wrench className="h-3.5 w-3.5" />
+                        {ev.toolCalls.length} Live Diagnostic Check
                         {ev.toolCalls.length > 1 ? "s" : ""}
                       </button>
                       {isOpen && (
-                        <div className="mt-1.5 space-y-1">
+                        <div className="mt-1.5 space-y-1.5">
                           {ev.toolCalls.map((tc, i) => (
                             <div
                               key={`${ev.id}-tc-${i}`}
-                              className="rounded-md border border-white/[0.06] bg-black/50 px-2.5 py-1.5 font-mono text-[10px]"
+                              className="rounded-lg border border-slate-700 bg-[#0f131c] px-3 py-2 font-mono text-[11px]"
                             >
-                              <div className="text-zinc-200">
+                              <div className="font-semibold text-sky-300">
                                 {tc.tool}({JSON.stringify(tc.args)})
                               </div>
-                              <div className="mt-0.5 flex items-start gap-1 text-zinc-500">
-                                <ArrowRight className="mt-0.5 h-2.5 w-2.5 shrink-0" />
+                              <div className="mt-1 flex items-start gap-1.5 text-slate-200">
+                                <ArrowRight className="mt-0.5 h-3 w-3 shrink-0 text-slate-400" />
                                 <span>{tc.resultPreview}</span>
                               </div>
                             </div>
@@ -289,44 +290,44 @@ export function AgentFeed({
       )}
 
       {activeTab === "evidence" && (
-        <div className="max-h-[340px] space-y-2 overflow-y-auto pr-1">
+        <div className="max-h-[360px] space-y-2.5 overflow-y-auto pr-1">
           {evidence.length === 0 ? (
-            <p className="py-8 text-center text-xs text-zinc-500">
-              Evidence Store populates automatically once Investigation &amp;
-              Dependency Agents run.
+            <p className="py-8 text-center text-xs text-slate-300">
+              Evidence collected by the AI agents will appear here once you
+              start a demo.
             </p>
           ) : (
             evidence.map((item) => (
               <div
                 key={item.id}
-                className="rounded-lg border border-white/[0.06] bg-zinc-950/60 p-3 text-xs"
+                className="rounded-xl border border-slate-700/80 bg-[#1c2333] p-3 text-xs"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5">
-                    <Database className="h-3 w-3 text-zinc-400" />
-                    <span className="font-mono text-[10px] font-semibold text-zinc-200">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <Database className="h-3.5 w-3.5 text-sky-400" />
+                    <span className="font-mono text-xs font-bold text-white">
                       {item.id}
                     </span>
-                    <span className="rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] text-zinc-300">
+                    <span className="rounded bg-slate-800 px-2 py-0.5 text-[11px] font-medium text-slate-200">
                       {item.sourceAgent}
                     </span>
-                    <span className="font-mono text-[10px] text-zinc-500">
+                    <span className="font-mono text-[11px] text-sky-300">
                       {item.tool}
                     </span>
                   </div>
                   <span
-                    className={`rounded px-1.5 py-0.5 font-mono text-[10px] uppercase ${
+                    className={`rounded px-2 py-0.5 font-mono text-[11px] font-bold uppercase ${
                       item.severity === "critical"
-                        ? "bg-rose-500/15 text-rose-300"
+                        ? "bg-rose-500/20 text-rose-200"
                         : item.severity === "warning"
-                          ? "bg-amber-500/15 text-amber-300"
-                          : "bg-zinc-800 text-zinc-400"
+                          ? "bg-amber-500/20 text-amber-200"
+                          : "bg-slate-800 text-slate-200"
                     }`}
                   >
                     R{item.round} · {item.severity}
                   </span>
                 </div>
-                <p className="mt-1.5 text-[11px] leading-relaxed text-zinc-300">
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-200">
                   {item.finding}
                 </p>
               </div>
@@ -336,72 +337,75 @@ export function AgentFeed({
       )}
 
       {activeTab === "hypotheses" && (
-        <div className="max-h-[340px] space-y-2.5 overflow-y-auto pr-1">
+        <div className="max-h-[360px] space-y-2.5 overflow-y-auto pr-1">
           {hypotheses.length === 0 ? (
-            <p className="py-8 text-center text-xs text-zinc-500">
-              No root-cause hypotheses formed yet.
+            <p className="py-8 text-center text-xs text-slate-300">
+              Root-cause guesses will appear here once the Investigation Agent
+              runs.
             </p>
           ) : (
             <>
               {hypotheses.map((h) => (
                 <div
                   key={h.id}
-                  className={`rounded-lg border p-3 text-xs ${
+                  className={`rounded-xl border p-3.5 text-xs ${
                     h.isPrimary
-                      ? "border-white/20 bg-zinc-900/90"
-                      : "border-white/[0.06] bg-zinc-950/60"
+                      ? "border-sky-400/60 bg-sky-950/25"
+                      : "border-slate-700/80 bg-[#1c2333]"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-semibold text-zinc-100">{h.title}</span>
-                    <span className="rounded-md bg-white/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-zinc-100">
-                      {h.confidence}% conf
+                    <span className="text-[13px] font-bold text-white">
+                      {h.title}
+                    </span>
+                    <span className="rounded-md bg-sky-400/20 px-2 py-0.5 font-mono text-xs font-bold text-sky-200">
+                      {h.confidence}% confident
                     </span>
                   </div>
-                  <div className="mt-1 font-mono text-[10px] text-zinc-500">
-                    Suspect: {h.targetService} · Evidence:{" "}
+                  <div className="mt-1 font-mono text-[11px] text-slate-300">
+                    Suspected Service: {h.targetService} · Evidence:{" "}
                     {h.supportingEvidenceIds.join(", ")}
                   </div>
-                  <p className="mt-1.5 text-[11px] leading-relaxed text-zinc-300">
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-200">
                     {h.reasoning}
                   </p>
                 </div>
               ))}
 
               {criticVerdicts.length > 0 && (
-                <div className="space-y-2 border-t border-white/[0.08] pt-2.5">
-                  <div className="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
-                    Adversarial Critic History
+                <div className="space-y-2 border-t border-slate-700/80 pt-3">
+                  <div className="text-xs font-bold uppercase tracking-wider text-amber-300">
+                    Critic Agent Cross-Examination
                   </div>
                   {criticVerdicts.map((cv, idx) => (
                     <div
                       key={idx}
-                      className={`rounded-lg border p-3 text-xs ${
+                      className={`rounded-xl border p-3 text-xs ${
                         cv.verdict === "HYPOTHESIS_VERIFIED"
-                          ? "border-emerald-500/35 bg-emerald-500/[0.05]"
-                          : "border-amber-500/35 bg-amber-500/[0.06]"
+                          ? "border-emerald-400/50 bg-emerald-950/25"
+                          : "border-amber-400/50 bg-amber-950/30"
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-semibold text-zinc-100">
+                        <span className="font-bold text-white">
                           Round {idx + 1}: {cv.verdict}
                         </span>
-                        <span className="font-mono text-[10px] text-zinc-300">
-                          Score: {cv.confidenceScore}%
+                        <span className="font-mono text-xs font-semibold text-slate-200">
+                          Confidence: {cv.confidenceScore}%
                         </span>
                       </div>
-                      <p className="mt-1 text-[11px] text-zinc-300">
+                      <p className="mt-1 text-xs leading-relaxed text-slate-200">
                         {cv.critiqueSummary}
                       </p>
                       {cv.decoyTrapsFlagged.length > 0 && (
-                        <div className="mt-1.5 flex flex-wrap gap-1">
+                        <div className="mt-2 flex flex-wrap gap-1.5">
                           {cv.decoyTrapsFlagged.map((trap, i) => (
                             <span
                               key={i}
-                              className="inline-flex items-center gap-1 rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] text-amber-200"
+                              className="inline-flex items-center gap-1 rounded bg-amber-500/20 px-2 py-0.5 text-[11px] font-semibold text-amber-200"
                             >
-                              <AlertTriangle className="h-2.5 w-2.5" />
-                              Decoy: {trap}
+                              <AlertTriangle className="h-3 w-3" />
+                              False Alarm Flagged: {trap}
                             </span>
                           ))}
                         </div>

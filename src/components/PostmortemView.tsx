@@ -60,31 +60,32 @@ export function PostmortemView({ report }: PostmortemViewProps) {
   };
 
   return (
-    <div className="rounded-xl border border-emerald-500/40 bg-[#0e1512] p-5 shadow-lg">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.06] pb-3.5">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-500/35 bg-emerald-500/15 text-emerald-300">
-            <FileText className="h-4 w-4" />
+    <div className="rounded-xl border-2 border-emerald-400/60 bg-[#10201a] p-5 shadow-xl">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-emerald-400/25 pb-3.5">
+        <div className="flex items-center gap-3">
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-emerald-400/50 bg-emerald-500/20 text-emerald-200">
+            <FileText className="h-5 w-5" />
           </div>
           <div>
-            <h2 className="text-sm font-semibold text-emerald-200">
-              Incident Verified Resolved · Automated Postmortem
+            <h2 className="text-base font-bold text-white">
+              Outage Verified Fixed · Automated Final Report
             </h2>
-            <p className="text-[11px] text-zinc-400">
-              Plain-English Executive Brief and Technical SRE Report
+            <p className="text-xs text-emerald-200">
+              Switch between plain-English Executive Brief and Technical
+              Engineering Report
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="flex rounded-lg border border-white/[0.08] bg-zinc-950 p-0.5 text-xs">
+          <div className="flex rounded-lg border border-slate-600 bg-[#0f131c] p-0.5 text-xs">
             <button
               type="button"
               onClick={() => setTab("executive")}
-              className={`flex items-center gap-1.5 rounded-md px-3 py-1 font-medium transition ${
+              className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 font-bold transition ${
                 tab === "executive"
-                  ? "bg-emerald-500 text-zinc-950"
-                  : "text-zinc-400 hover:text-zinc-200"
+                  ? "bg-emerald-400 text-slate-950"
+                  : "text-slate-300 hover:text-white"
               }`}
             >
               <Briefcase className="h-3.5 w-3.5" />
@@ -93,10 +94,10 @@ export function PostmortemView({ report }: PostmortemViewProps) {
             <button
               type="button"
               onClick={() => setTab("technical")}
-              className={`flex items-center gap-1.5 rounded-md px-3 py-1 font-medium transition ${
+              className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 font-bold transition ${
                 tab === "technical"
-                  ? "bg-zinc-100 text-zinc-950"
-                  : "text-zinc-400 hover:text-zinc-200"
+                  ? "bg-white text-slate-950"
+                  : "text-slate-300 hover:text-white"
               }`}
             >
               <Code2 className="h-3.5 w-3.5" />
@@ -107,7 +108,7 @@ export function PostmortemView({ report }: PostmortemViewProps) {
           <button
             type="button"
             onClick={handleCopy}
-            className="flex items-center gap-1.5 rounded-lg border border-white/[0.1] bg-zinc-900 px-2.5 py-1.5 text-xs font-medium text-zinc-200 hover:border-white/25 transition"
+            className="flex items-center gap-1.5 rounded-lg border border-slate-500 bg-slate-800 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-700 transition"
           >
             {copied ? (
               <>
@@ -116,8 +117,8 @@ export function PostmortemView({ report }: PostmortemViewProps) {
               </>
             ) : (
               <>
-                <Copy className="h-3.5 w-3.5 text-zinc-400" />
-                Copy MD
+                <Copy className="h-3.5 w-3.5 text-slate-300" />
+                Copy Report
               </>
             )}
           </button>
@@ -125,54 +126,52 @@ export function PostmortemView({ report }: PostmortemViewProps) {
       </div>
 
       {tab === "executive" ? (
-        <div className="space-y-3 text-xs">
-          <div className="rounded-lg border border-emerald-500/25 bg-emerald-500/[0.06] p-3.5">
-            <div className="text-sm font-semibold text-white">
+        <div className="space-y-3.5 text-sm">
+          <div className="rounded-xl border border-emerald-400/40 bg-emerald-500/15 p-4">
+            <div className="text-base font-bold text-white">
               {report.executiveSummary.headline}
             </div>
-            <div className="mt-2 flex items-start gap-2 text-emerald-300">
+            <div className="mt-2 flex items-start gap-2 text-sm font-semibold text-emerald-200">
               <TrendingUp className="mt-0.5 h-4 w-4 shrink-0" />
-              <span className="font-medium">
-                {report.executiveSummary.revenueProtectedSummary}
-              </span>
+              <span>{report.executiveSummary.revenueProtectedSummary}</span>
             </div>
           </div>
 
           <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-            <div className="rounded-lg border border-white/[0.06] bg-zinc-950/70 p-3">
-              <div className="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
+            <div className="rounded-xl border border-slate-700 bg-[#161c2a] p-3.5">
+              <div className="text-xs font-bold uppercase tracking-wider text-sky-300">
                 What Went Wrong
               </div>
-              <p className="mt-1.5 leading-relaxed text-zinc-200">
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-100">
                 {report.executiveSummary.plainEnglishCause}
               </p>
             </div>
-            <div className="rounded-lg border border-white/[0.06] bg-zinc-950/70 p-3">
-              <div className="text-[10px] font-semibold uppercase tracking-wider text-amber-400">
-                Business Impact
+            <div className="rounded-xl border border-slate-700 bg-[#161c2a] p-3.5">
+              <div className="text-xs font-bold uppercase tracking-wider text-amber-300">
+                Business &amp; Customer Impact
               </div>
-              <p className="mt-1.5 leading-relaxed text-zinc-200">
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-100">
                 {report.executiveSummary.businessImpact}
               </p>
             </div>
-            <div className="rounded-lg border border-white/[0.06] bg-zinc-950/70 p-3">
-              <div className="text-[10px] font-semibold uppercase tracking-wider text-emerald-400">
-                Verified Recovery
+            <div className="rounded-xl border border-slate-700 bg-[#161c2a] p-3.5">
+              <div className="text-xs font-bold uppercase tracking-wider text-emerald-300">
+                How BLACKBOX Verified Recovery
               </div>
-              <p className="mt-1.5 leading-relaxed text-zinc-200">
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-100">
                 {report.executiveSummary.howItWasFixed}
               </p>
             </div>
           </div>
 
-          <div className="rounded-lg border border-white/[0.06] bg-zinc-950/60 p-3">
-            <div className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
-              Leadership Takeaways
+          <div className="rounded-xl border border-slate-700 bg-[#161c2a] p-3.5">
+            <div className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-300">
+              Key Leadership Takeaways
             </div>
-            <ul className="space-y-1">
+            <ul className="space-y-1.5 text-xs">
               {report.executiveSummary.keyTakeaways.map((item, idx) => (
-                <li key={idx} className="flex items-start gap-2 text-zinc-200">
-                  <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                <li key={idx} className="flex items-start gap-2 text-slate-100">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -181,72 +180,72 @@ export function PostmortemView({ report }: PostmortemViewProps) {
         </div>
       ) : (
         <div className="space-y-3 text-xs">
-          <div className="rounded-lg border border-white/[0.06] bg-zinc-950/70 p-3">
-            <div className="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
+          <div className="rounded-xl border border-slate-700 bg-[#161c2a] p-3.5">
+            <div className="text-xs font-bold uppercase tracking-wider text-sky-300">
               Verified Technical Root Cause
             </div>
-            <p className="mt-1 font-medium text-zinc-100">
+            <p className="mt-1.5 text-sm font-medium text-white">
               {report.technicalReport.rootCause}
             </p>
           </div>
 
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-            <div className="rounded-lg border border-white/[0.06] bg-zinc-950/60 p-3">
-              <div className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
-                Closed-Loop Incident Timeline
+            <div className="rounded-xl border border-slate-700 bg-[#161c2a] p-3.5">
+              <div className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-300">
+                Incident Timeline
               </div>
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 {report.technicalReport.timeline.map((row, idx) => (
-                  <div key={idx} className="flex gap-2 text-[11px]">
-                    <span className="shrink-0 font-mono text-zinc-400">
+                  <div key={idx} className="flex gap-2 text-xs">
+                    <span className="shrink-0 font-mono font-semibold text-sky-300">
                       {row.time}
                     </span>
-                    <span className="shrink-0 font-semibold text-zinc-200">
+                    <span className="shrink-0 font-bold text-white">
                       [{row.actor}]
                     </span>
-                    <span className="text-zinc-300">{row.event}</span>
+                    <span className="text-slate-200">{row.event}</span>
                   </div>
                 ))}
               </div>
             </div>
 
             <div className="space-y-3">
-              <div className="rounded-lg border border-white/[0.06] bg-zinc-950/60 p-3">
-                <div className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
-                  Remediation &amp; Verification Audit
+              <div className="rounded-xl border border-slate-700 bg-[#161c2a] p-3.5">
+                <div className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-300">
+                  Remediation Audit
                 </div>
-                <ul className="list-disc space-y-1 pl-4 text-[11px] text-zinc-300">
+                <ul className="list-disc space-y-1.5 pl-4 text-xs text-slate-200">
                   {report.technicalReport.remediationAudit.map((line, i) => (
                     <li key={i}>{line}</li>
                   ))}
                 </ul>
               </div>
 
-              <div className="rounded-lg border border-white/[0.06] bg-zinc-950/60 p-3">
-                <div className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+              <div className="rounded-xl border border-slate-700 bg-[#161c2a] p-3.5">
+                <div className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-300">
                   Preventive Engineering Actions
                 </div>
-                <div className="space-y-1.5">
+                <div className="space-y-2">
                   {report.technicalReport.preventiveActions.map((act, i) => (
                     <div
                       key={i}
-                      className="flex items-start justify-between gap-2 rounded-md bg-black/50 px-2.5 py-1.5 text-[11px]"
+                      className="flex items-start justify-between gap-2 rounded-lg bg-[#111622] px-3 py-2 text-xs"
                     >
                       <div className="flex items-start gap-2">
                         <span
-                          className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
+                          className={`rounded px-1.5 py-0.5 font-mono text-[11px] font-bold ${
                             act.priority === "P0"
-                              ? "bg-rose-500/20 text-rose-300"
+                              ? "bg-rose-500/25 text-rose-200"
                               : act.priority === "P1"
-                                ? "bg-amber-500/20 text-amber-300"
-                                : "bg-zinc-800 text-zinc-300"
+                                ? "bg-amber-500/25 text-amber-200"
+                                : "bg-sky-500/25 text-sky-200"
                           }`}
                         >
                           {act.priority}
                         </span>
-                        <span className="text-zinc-200">{act.action}</span>
+                        <span className="text-slate-100">{act.action}</span>
                       </div>
-                      <span className="shrink-0 font-mono text-[10px] text-zinc-500">
+                      <span className="shrink-0 font-mono text-[11px] text-slate-300">
                         {act.owner}
                       </span>
                     </div>

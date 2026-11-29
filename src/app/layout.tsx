@@ -1,21 +1,25 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { JetBrains_Mono, Public_Sans } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-sans",
+const publicSans = Public_Sans({
+  variable: "--font-public-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-mono",
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "BLACKBOX — Autonomous Incident Intelligence",
+  title: "BLACKBOX — Autonomous AI Incident Response",
   description:
-    "Closed-loop multi-agent AI incident response: Detect, Investigate, Challenge, Decide, Act, and Verify recovery.",
+    "Watch a team of AI specialists detect outages, challenge false alarms, test fixes in a live simulator, and verify real recovery.",
 };
 
 export default function RootLayout({
@@ -26,9 +30,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
+      className={`${publicSans.variable} ${jetbrainsMono.variable} dark h-full antialiased`}
     >
-      <body className="min-h-full bg-[#09090b] text-zinc-100 font-sans selection:bg-white/20 selection:text-white">
+      <body className="min-h-full bg-[#0f131c] text-slate-100 font-sans selection:bg-sky-400/30 selection:text-white">
         {children}
       </body>
     </html>
