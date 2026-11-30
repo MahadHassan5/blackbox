@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AlertCircle, CheckCircle2, Play, Sparkles } from "lucide-react";
+import { AlertCircle, ArrowRight, CheckCircle2, Play, Radio, Sparkles } from "lucide-react";
 import { AgentFeed } from "@/components/AgentFeed";
 import { ApprovalPanel } from "@/components/ApprovalPanel";
 import { HowItWorksModal } from "@/components/HowItWorksModal";
@@ -656,10 +657,71 @@ export default function HomePage() {
     [addUsage, pushEvent, runInvestigationAndPlanning, setNodes]
   );
 
-  const handleLaunchScenario = (scenarioId: string) => {
-    const fresh = createScenarioState(scenarioId);
-    void startIncidentRun(fresh);
-  };
+  const handleLaunchScenario = useCallback(
+    (scenarioId: string) => {
+      const fresh = createScenarioState(scenarioId);
+      void startIncidentRun(fresh);
+    },
+    [startIncidentRun]
+  );
+
+  // Auto-launch scenario if routed from /stream ("Send to AI Team & Resolve")
+  const autoLaunchedRef = useRef(false);
+  useEffect(() => {
+    if (autoLaunchedRef.current || typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const sc = params.get("scenario");
+    if (
+      sc &&
+      ["checkout-meltdown", "cache-stampede", "poison-deploy", "third-party-storm"].includes(sc)
+    ) {
+      autoLaunchedRef.current = true;
+      window.history.replaceState({}, "", "/");
+      const timer = setTimeout(() => {
+        handleLaunchScenario(sc);
+      }, 0);
+      return () => clearTimeout(timer);
+    }
+  }, [handleLaunchScenario]);
+
+  // Live incoming telemetry ticker strip on Command Center (100% deterministic, $0 LLM spend)
+  const [liveFeedTick, setLiveFeedTick] = useState(1);
+  useEffect(() => {
+    const id = setInterval(() => {
+      setLiveFeedTick((t) => t + 1);
+    }, 1800);
+    return () => clearInterval(id);
+  }, []);
+
+  const liveStreamPreview = (() => {
+    const isOutage = status === "running" || status === "awaiting_approval";
+    if (isOutage && simState.logs.length > 0) {
+      const log = simState.logs[liveFeedTick % simState.logs.length];
+      return {
+        badge: log.level,
+        service: log.service,
+        text: log.message,
+        stage: "ANOMALY DETECTED → AI PROCESSING",
+        alert: true,
+      };
+    }
+    const nominalSamples = [
+      { service: "api-gateway", text: "GET /api/v2/catalog 200 OK · 1,452 req/s · p95 114ms" },
+      { service: "checkout-service", text: "POST /api/v2/checkout 200 OK · order confirmed · 138ms" },
+      { service: "postgres-primary", text: "SELECT orders_idx · DB pool 30% · 0 active locks" },
+      { service: "redis-cache", text: "MGET product:hot:* · cache hit rate 96.2% · TTL 300s" },
+      { service: "payment-worker", text: "POST /webhooks/stripe-auth 200 OK · 182ms" },
+      { service: "inventory-service", text: "GET /api/v2/stock/sku-4821 200 OK · memory 38%" },
+    ];
+    const sample = nominalSamples[liveFeedTick % nominalSamples.length];
+    return {
+      badge: "INFO",
+      service: sample.service,
+      text: sample.text,
+      stage: "INGESTED → SLA PASS",
+      alert: false,
+    };
+  })();
 
   const handleLaunchCustomChaos = (config: CustomChaosConfig) => {
     const fresh = createCustomChaosState(config);
@@ -789,15 +851,71 @@ export default function HomePage() {
             </div>
 
             {status === "idle" && (
-              <button
-                type="button"
-                onClick={() => handleLaunchScenario("checkout-meltdown")}
-                className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-sky-400 px-4 py-2.5 text-xs font-extrabold text-slate-950 shadow-lg shadow-sky-500/20 hover:bg-sky-300 transition"
-              >
-                <Play className="h-3.5 w-3.5 fill-current" />
-                Start Guided Demo (Checkout Crash)
-              </button>
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <Link
+                  href="/stream"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-500/80 bg-slate-800/90 px-3.5 py-2.5 text-xs font-bold text-white hover:border-sky-400 hover:bg-slate-700 transition"
+                >
+                  <Radio className="h-3.5 w-3.5 text-emerald-400 animate-pulse" />
+                  Watch Live Data Stream
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => handleLaunchScenario("checkout-meltdown")}
+                  className="inline-flex items-center gap-2 rounded-lg bg-sky-400 px-4 py-2.5 text-xs font-extrabold text-slate-950 shadow-lg shadow-sky-500/20 hover:bg-sky-300 transition"
+                >
+                  <Play className="h-3.5 w-3.5 fill-current" />
+                  Start Guided Demo (Checkout Crash)
+                </button>
+              </div>
             )}
+          </div>
+
+          {/* Live Incoming Simulation Data Ticker */}
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-700/80 bg-[#101521] px-3 py-2 text-xs">
+            <div className="flex min-w-0 flex-1 items-center gap-2 font-mono">
+              <span
+                className={`flex shrink-0 items-center gap-1.5 rounded px-1.5 py-0.5 text-[10px] font-extrabold ${
+                  liveStreamPreview.alert
+                    ? "bg-rose-500/25 text-rose-200 border border-rose-400/50"
+                    : "bg-emerald-500/20 text-emerald-200 border border-emerald-400/40"
+                }`}
+              >
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    liveStreamPreview.alert
+                      ? "bg-rose-400 animate-ping"
+                      : "bg-emerald-400 animate-pulse"
+                  }`}
+                />
+                LIVE STREAM #{liveFeedTick}
+              </span>
+              <span className="shrink-0 rounded bg-slate-800 px-1.5 py-0.5 text-[11px] font-semibold text-sky-300">
+                {liveStreamPreview.service}
+              </span>
+              <span className="truncate text-slate-200">
+                {liveStreamPreview.text}
+              </span>
+            </div>
+
+            <div className="flex shrink-0 items-center gap-2">
+              <span
+                className={`hidden md:inline rounded border px-2 py-0.5 font-mono text-[10px] font-bold ${
+                  liveStreamPreview.alert
+                    ? "border-amber-400/50 bg-amber-500/15 text-amber-200"
+                    : "border-slate-600 bg-slate-800 text-slate-200"
+                }`}
+              >
+                {liveStreamPreview.stage}
+              </span>
+              <Link
+                href="/stream"
+                className="inline-flex items-center gap-1 text-xs font-bold text-sky-300 hover:text-sky-200 whitespace-nowrap"
+              >
+                Inspect Raw → Processed
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
           </div>
 
           {/* 6-Step Visual Progress Tracker */}

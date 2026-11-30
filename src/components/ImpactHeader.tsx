@@ -1,11 +1,14 @@
 "use client";
 
+import Link from "next/link";
 import {
   Activity,
   Bot,
   Clock,
   DollarSign,
   Info,
+  Layers,
+  Radio,
   RotateCcw,
   Users,
   Zap,
@@ -102,10 +105,22 @@ export function ImpactHeader({
             <span className="text-base font-extrabold tracking-[0.12em] text-white">
               BLACKBOX
             </span>
-            <span className="hidden sm:inline text-slate-600">|</span>
-            <span className="hidden sm:inline truncate text-sm font-medium text-slate-300">
-              Autonomous AI Incident Response
-            </span>
+            <nav className="ml-2 hidden sm:flex items-center rounded-lg border border-slate-600/80 bg-slate-900 p-0.5 text-xs">
+              <Link
+                href="/"
+                className="flex items-center gap-1.5 rounded-md bg-sky-400 px-2.5 py-1 font-bold text-slate-950 shadow-sm"
+              >
+                <Layers className="h-3.5 w-3.5" />
+                AI Command Center
+              </Link>
+              <Link
+                href="/stream"
+                className="flex items-center gap-1.5 rounded-md px-2.5 py-1 font-semibold text-slate-200 hover:bg-slate-800 hover:text-white transition"
+              >
+                <Radio className="h-3.5 w-3.5 text-emerald-400" />
+                Live Data Stream
+              </Link>
+            </nav>
           </div>
         </div>
 
